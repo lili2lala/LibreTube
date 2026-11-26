@@ -1,28 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <declare-styleable name="SliderPreference">
-        <attr name="valueFrom" format="float" />
-        <attr name="valueTo" format="float" />
-        <attr name="stepSize" format="float" />
-        <attr name="defValue" format="float" />
-    </declare-styleable>
+    <attr name="tonalButtonStyleCustomAttr" format="reference" />
 
     <declare-styleable name="ButtonGroupPreference">
         <attr name="optionEntries" format="reference" />
         <attr name="optionValues" format="reference" />
     </declare-styleable>
 
-    <!-- Needed to override the button style in ButtonGroupPreference.kt -->
-    <attr name="tonalButtonStyleCustomAttr" format="reference" />
-
     <declare-styleable name="DrawableTextView">
         <attr name="drawableStartDimen" format="dimension" />
         <attr name="drawableTopDimen" format="dimension" />
         <attr name="drawableEndDimen" format="dimension" />
         <attr name="drawableBottomDimen" format="dimension" />
-        <attr name="android:drawablePadding" />
         <attr name="android:gravity" />
+        <attr name="android:drawablePadding" />
     </declare-styleable>
 
     <declare-styleable name="DropdownMenu">
@@ -30,4 +21,10 @@
         <attr name="icon" format="reference" />
     </declare-styleable>
 
+    <declare-styleable name="SliderPreference">
+        <attr name="defValue" format="float" />
+        <attr name="valueFrom" format="float" />
+        <attr name="valueTo" format="float" />
+        <attr name="stepSize" format="float" />
+    </declare-styleable>
 </resources>

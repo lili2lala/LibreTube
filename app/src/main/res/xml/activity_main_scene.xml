@@ -2,48 +2,56 @@
 <MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:motion="http://schemas.android.com/apk/res-auto">
 
-    <!-- Reminder: Update the logic to dynamically set the bottom bar height
-     in MainActivity.kt when updating this! -->
     <Transition
         android:id="@+id/bottom_bar_transition"
         motion:constraintSetEnd="@+id/end"
-        motion:constraintSetStart="@id/start"
-        motion:duration="10"
-        motion:layoutDuringTransition="honorRequest">
+        motion:constraintSetStart="@+id/start"
+        motion:duration="250">
         <KeyFrameSet>
             <KeyAttribute
                 android:translationY="0dp"
-                motion:framePosition="0"
-                motion:motionTarget="@+id/bottomNav" />
-
-            <KeyAttribute
-                android:translationY="80dp"
                 motion:framePosition="1"
                 motion:motionTarget="@+id/bottomNav" />
-
             <KeyAttribute
                 android:translationY="0dp"
-                motion:framePosition="100"
-                motion:motionTarget="@+id/bottomNav" />
-
-            <KeyAttribute
-                android:scaleY="1"
-                motion:framePosition="30"
-                motion:motionTarget="@+id/container" />
-
-            <KeyAttribute
-                android:translationY="0dp"
-                motion:framePosition="35"
-                motion:motionTarget="@+id/container" />
-
-            <KeyAttribute
-                android:translationY="-80dp"
                 motion:framePosition="100"
                 motion:motionTarget="@+id/container" />
         </KeyFrameSet>
     </Transition>
 
-    <ConstraintSet android:id="@+id/start" />
+    <ConstraintSet android:id="@+id/start">
+        <Constraint
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            motion:layout_constraintTop_toBottomOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent" />
+        <Constraint
+            android:id="@+id/container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintTop_toTopOf="parent" />
+    </ConstraintSet>
 
-    <ConstraintSet android:id="@+id/end" />
+    <ConstraintSet android:id="@+id/end">
+        <Constraint
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent" />
+        <Constraint
+            android:id="@+id/container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintTop_toTopOf="parent" />
+    </ConstraintSet>
 </MotionScene>
