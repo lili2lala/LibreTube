@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ktv_brand_short">K! Tube</string>
+    <string name="ktv_service_notification_title">K! Tube 播放中</string>
+    <string name="ktv_ed_live_badge">直播</string>
+    <string name="ktv_ed_search_hint">輸入歌名、歌手或 KTV 伴奏搜尋…</string>
+    <string name="ktv_search_button">搜尋</string>
+    <string name="ktv_clear_search_desc">清空搜尋詞</string>
+    <string name="ktv_retry">重試</string>
+    <string name="ktv_load_more">正在載入更多歌曲…</string>
+    <string name="ktv_no_more_results">已載入全部結果</string>
+
+    <string name="ktv_chip_karaoke">KTV 伴奏</string>
+    <string name="ktv_chip_chinese">華語經典 KTV</string>
+    <string name="ktv_chip_cantonese">粵語金曲 KTV</string>
+    <string name="ktv_chip_trending">熱歌榜 KTV</string>
+    <string name="ktv_chip_english">英文金曲 Karaoke</string>
+
+    <string name="ktv_panel_queue_title">播放佇列 (%1$d)</string>
+    <string name="ktv_tab_play_queue">播放佇列 (%1$d)</string>
+    <string name="ktv_tab_pending">待播 (%1$d)</string>
+    <string name="ktv_tab_played">已播 (%1$d)</string>
+    <string name="ktv_queue_empty_pending">暫無待播歌曲\n點擊任意影片卡片即可點歌或立即播放</string>
+    <string name="ktv_queue_empty_played">暫無已播紀錄\n成功起播的歌曲將依序記錄於此</string>
+    <string name="ktv_queue_next_button">切歌 / 下一首</string>
+    <string name="ktv_queue_clear_played">清空已播</string>
+    <string name="ktv_queue_badge_now">播放</string>
+    <string name="ktv_action_pin_top">置頂</string>
+    <string name="ktv_action_delete">刪除</string>
+    <string name="ktv_action_replay">重播</string>
+    <string name="ktv_action_drag_reorder">拖曳排序</string>
+    <string name="ktv_action_move_up">上移</string>
+    <string name="ktv_action_move_down">下移</string>
+    <string name="ktv_queue_overlay_button">佇列 (%1$d)</string>
+    <string name="ktv_queue_overlay_title">佇列與已播紀錄</string>
+    <string name="ktv_queue_overlay_hint">拖曳左側 ≡ 手柄或點擊 ↑↓ 調整待播順序</string>
+    <string name="ktv_queue_overlay_close">關閉</string>
+
+    <string name="ktv_ed_toast_queued">已加入待播：%1$s</string>
+    <string name="ktv_ed_toast_playing">即將播放：%1$s</string>
+    <string name="ktv_toast_pinned_top">已置頂下一首：%1$s</string>
+    <string name="ktv_toast_replayed">已加入重播：%1$s</string>
+    <string name="ktv_toast_played_cleared">已清空已播清單</string>
+    <string name="ktv_toast_queue_full">播放佇列已滿（最多可新增 %1$d 首）</string>
+    <string name="ktv_toast_skipping_error">播放失敗，自動切換下一首…</string>
+
+    <string name="ktv_status_ready">點擊快捷分類或輸入關鍵字搜尋 YouTube 歌曲</string>
+    <string name="ktv_status_searching">正在搜尋 YouTube 歌曲…</string>
+    <string name="ktv_status_no_results">找不到相符的影片，請嘗試其他關鍵字</string>
+    <string name="ktv_status_resolving">解析中…</string>
+    <string name="ktv_status_preparing">緩衝中…</string>
+    <string name="ktv_ed_status_playing">播放中</string>
+    <string name="ktv_status_paused">已暫停</string>
+    <string name="ktv_status_ended">已結束</string>
+    <string name="ktv_status_error">失敗：%1$s</string>
+    <string name="ktv_now_playing_idle">閒置中 — 請選擇歌曲開始播放</string>
+
+    <string name="ktv_display_label_single">單螢幕</string>
+    <string name="ktv_display_label_hdmi">HDMI</string>
+    <string name="ktv_hdmi_menu_on">開啟 HDMI 螢幕</string>
+    <string name="ktv_hdmi_menu_off">關閉 HDMI 螢幕</string>
+    <string name="ktv_toast_hdmi_turned_on">已開啟 HDMI 螢幕輸出</string>
+    <string name="ktv_toast_hdmi_turned_off">已關閉 HDMI 螢幕輸出</string>
+    <string name="ktv_hdmi_standby_hint">請在點歌螢幕選擇歌曲開始播放</string>
+    <string name="ktv_hdmi_mini_badge">HDMI 同步</string>
+    <string name="ktv_toast_hdmi_connected">已連線 HDMI 雙螢幕同步輸出（%1$s）</string>
+    <string name="ktv_toast_hdmi_disconnected">HDMI 已中斷連線，已切換至單螢幕播放</string>
+    <string name="ktv_toast_display_rescan_single">目前為單螢幕模式（未偵測到 HDMI 螢幕）</string>
+    <string name="ktv_btn_minimize_label">縮小至左側</string>
+    <string name="ktv_add_song_badge">點歌</string>
+    <string name="ktv_error_no_network">網路無法連線，請檢查網路設定</string>
+
+    <string name="ktv_settings_title">設定</string>
+    <string name="ktv_settings_btn_desc">開啟設定</string>
+    <string name="ktv_settings_back_desc">返回</string>
+    <string name="ktv_settings_section_audio">音訊與背景播放</string>
+    <string name="ktv_settings_bg_audio_title">允許在背景播放音訊</string>
+    <string name="ktv_settings_bg_audio_summary_on">已允許：切換至背景或關閉螢幕時繼續播放音訊</string>
+    <string name="ktv_settings_bg_audio_summary_off">已禁止：離開應用程式時自動暫停，返回後恢復</string>
+    <string name="ktv_settings_section_playback">點歌與解析設定</string>
+    <string name="ktv_settings_prevent_duplicates_title">防止重複點歌</string>
+    <string name="ktv_settings_prevent_duplicates_summary">略過已在播放或待播佇列中的相同歌曲</string>
+    <string name="ktv_settings_auto_skip_title">播放失敗自動切歌</string>
+    <string name="ktv_settings_auto_skip_summary">影片無法播放時自動跳至下一首</string>
+    <string name="ktv_settings_newpipe_fallback_title">啟用 NewPipeExtractor 備援解析</string>
+    <string name="ktv_settings_newpipe_fallback_summary">主解析失敗時自動切換至 NewPipeExtractor</string>
+
+    <string name="ktv_language_btn_desc">切換語言</string>
+    <string name="ktv_language_dialog_title">選擇語言</string>
+    <string name="ktv_language_dialog_subtitle">點擊國旗切換應用程式顯示語言</string>
+    <string name="ktv_language_system">跟隨系統</string>
+</resources>

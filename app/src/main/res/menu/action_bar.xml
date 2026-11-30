@@ -11,6 +11,12 @@
         app:showAsAction="ifRoom|collapseActionView" />
 
     <item
+        android:id="@+id/action_ktv_queue"
+        android:icon="@drawable/ic_queue"
+        android:title="@string/ktv_menu_queue"
+        app:showAsAction="ifRoom" />
+
+    <item
         android:id="@+id/action_settings"
         android:title="@string/settings"
         app:showAsAction="never" />

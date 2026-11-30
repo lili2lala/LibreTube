@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ktvPresentationRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:keepScreenOn="true">
+
+    <!-- Fullscreen video surface driven by KtvDualSurfaceVideoBroadcaster (synced with VGA touchscreen) -->
+    <TextureView
+        android:id="@+id/ktvHdmiTextureView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Synchronized KTV lyrics/subtitles overlay -->
+    <androidx.media3.ui.SubtitleView
+        android:id="@+id/ktvHdmiSubtitleView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Transient non-interactive HDMI OSD banner (Now Playing / Up Next / Audio Mode feedback) -->
+    <TextView
+        android:id="@+id/ktvHdmiOsdBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/overlay_background"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="10dp"
+        android:textColor="@android:color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Optional subtle top-right Up-Next corner badge shown during active HDMI playback -->
+    <TextView
+        android:id="@+id/ktvHdmiUpNextCorner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="24dp"
+        android:background="@drawable/overlay_background"
+        android:ellipsize="end"
+        android:maxWidth="420dp"
+        android:maxLines="1"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="7dp"
+        android:textColor="#E6FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Standby / Loading / Error overlay shown only when idle, buffering, or on playback error -->
+    <LinearLayout
+        android:id="@+id/ktvOverlayContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/ktv_bg_root"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="48dp">
+
+        <ImageView
+            android:id="@+id/ktvOverlayIcon"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:contentDescription="@string/ktv_hdmi_output_desc"
+            android:src="@drawable/ic_ktv_queue_music"
+            app:tint="@color/ktv_accent_primary" />
+
+        <TextView
+            android:id="@+id/ktvOverlayStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/ktv_brand_short"
+            android:textColor="@color/ktv_accent_primary"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/ktvOverlaySubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="2"
+            android:text="@string/ktv_hdmi_standby_hint"
+            android:textColor="@color/ktv_text_secondary"
+            android:textSize="20sp" />
+
+        <ProgressBar
+            android:id="@+id/ktvLoadingIndicator"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:indeterminateTint="@color/ktv_accent_primary"
+            android:visibility="gone" />
+    </LinearLayout>
+
+</FrameLayout>

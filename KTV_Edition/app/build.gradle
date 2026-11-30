@@ -1,0 +1,125 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+android {
+    compileSdkVersion 34
+    buildToolsVersion '34.0.0'
+    namespace 'free.rm.skytube'
+
+    defaultConfig {
+        applicationId "free.rm.skytube.ktv"
+        minSdkVersion 19
+        //noinspection ExpiredTargetSdkVersion
+        targetSdkVersion 28
+
+        versionName "1.0.0-ktv"
+        versionCode 60
+
+        buildConfigField 'long', 'BUILD_TIME', String.valueOf(System.currentTimeMillis()) + 'L'
+        vectorDrawables.useSupportLibrary true
+        multiDexEnabled true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.all {
+            useJUnitPlatform()
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            excludes += ['META-INF/*']
+        }
+        resources {
+            excludes += ['META-INF/*']
+        }
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+/** Desugaring (Java 8+ time/stream APIs on Android 5–7) **/
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.2'
+
+/** Kotlin **/
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlinVersion"
+
+/** AndroidX Core & UI **/
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.1'
+    implementation 'androidx.core:core:1.9.0'
+    implementation 'androidx.media:media:1.7.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'com.google.android.material:material:1.12.0'
+
+/** ExoPlayer (Android 5–9 ARMv7 compatible) **/
+    def exoplayerVersion = 'r2.9.6'
+    implementation "com.github.google.ExoPlayer:exoplayer-core:$exoplayerVersion"
+    implementation "com.github.google.ExoPlayer:exoplayer-ui:$exoplayerVersion"
+
+/** Image Loading **/
+    def glideVersion = '4.15.0'
+    implementation "com.github.bumptech.glide:glide:$glideVersion"
+    annotationProcessor "com.github.bumptech.glide:compiler:$glideVersion"
+
+/** YouTube Extraction & Networking **/
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation "com.github.TeamNewPipe:nanojson:e9d656ddb49a412a5a0a5d5ef20ca7ef09549996"
+    implementation 'com.github.SkyTubeTeam:NewPipeExtractor:skytube-2026-10-24'
+
+    def skytubeComponents = '0.0.10'
+    implementation("com.github.SkyTubeTeam.components:okhttp-client:$skytubeComponents") {
+        exclude group: 'com.github.SkyTubeTeam.NewPipeExtractor', module: 'extractor'
+    }
+    implementation "com.github.SkyTubeTeam.components:android-utils:$skytubeComponents"
+    implementation "org.jsoup:jsoup:1.22.1"
+
+/** Reactive Streams **/
+    implementation 'com.github.SkyTubeTeam:RxAndroid:3.0.1.SkyTubeTeam'
+    // RxJava 3.0.13 supports Android 5+ (API 21+)
+    implementation 'io.reactivex.rxjava3:rxjava:3.0.13'
+
+/** Debug **/
+    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.10'
+
+/** Testing (JUnit 5) **/
+    def junitVersion = '5.14.1'
+    testImplementation(platform("org.junit:junit-bom:$junitVersion"))
+    testImplementation("org.junit.jupiter:junit-jupiter-api")
+    testImplementation("org.junit.jupiter:junit-jupiter-params")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}

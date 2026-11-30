@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ktv_ed_live_badge">LANGSUNG</string>
+    <string name="ktv_ed_search_hint">Cari lagu, penyanyi atau karaoke…</string>
+    <string name="ktv_search_button">Cari</string>
+    <string name="ktv_retry">Cuba lagi</string>
+    <string name="ktv_load_more">Memuatkan lebih banyak lagu…</string>
+    <string name="ktv_no_more_results">Tiada lagi hasil carian</string>
+
+    <string name="ktv_chip_karaoke">Karaoke KTV</string>
+    <string name="ktv_chip_chinese">KTV Mandarin</string>
+    <string name="ktv_chip_cantonese">KTV Kantonis</string>
+    <string name="ktv_chip_trending">Lagu Popular Karaoke</string>
+    <string name="ktv_chip_english">Karaoke Inggeris</string>
+
+    <string name="ktv_tab_play_queue">Giliran (%1$d)</string>
+    <string name="ktv_tab_played">Dimainkan (%1$d)</string>
+    <string name="ktv_queue_empty_pending">Tiada lagu dalam giliran.\nKetik mana-mana kad video untuk main atau tambah.</string>
+    <string name="ktv_queue_empty_played">Belum ada sejarah mainan.</string>
+    <string name="ktv_queue_next_button">Lagu Seterusnya</string>
+    <string name="ktv_queue_clear_played">Kosongkan Sejarah</string>
+    <string name="ktv_queue_badge_now">MAIN</string>
+    <string name="ktv_action_pin_top">Naik Atas</string>
+    <string name="ktv_action_delete">Padam</string>
+    <string name="ktv_action_replay">Main Semula</string>
+    <string name="ktv_queue_overlay_button">Giliran (%1$d)</string>
+    <string name="ktv_queue_overlay_title">Giliran &amp; Sejarah</string>
+    <string name="ktv_queue_overlay_hint">Seret pemegang atau ketik ↑↓ untuk menyusun lagu</string>
+    <string name="ktv_queue_overlay_close">Tutup</string>
+
+    <string name="ktv_ed_toast_queued">Ditambah ke giliran: %1$s</string>
+    <string name="ktv_ed_toast_playing">Sedang dimainkan: %1$s</string>
+    <string name="ktv_toast_pinned_top">Dinaikkan ke atas: %1$s</string>
+    <string name="ktv_toast_queue_full">Giliran penuh (maksimum %1$d lagu)</string>
+
+    <string name="ktv_status_ready">Pilih kategori atau cari lagu YouTube</string>
+    <string name="ktv_status_searching">Mencari di YouTube…</string>
+    <string name="ktv_status_no_results">Tiada video sepadan ditemui</string>
+    <string name="ktv_status_preparing">Menimbal…</string>
+    <string name="ktv_ed_status_playing">Dimainkan</string>
+    <string name="ktv_status_paused">Dijeda</string>
+    <string name="ktv_now_playing_idle">Sedia — Pilih lagu untuk dimainkan</string>
+
+    <string name="ktv_display_label_single">Skrin Tunggal</string>
+    <string name="ktv_display_label_hdmi">HDMI</string>
+    <string name="ktv_hdmi_menu_on">Hidupkan Skrin HDMI</string>
+    <string name="ktv_hdmi_menu_off">Matikan Skrin HDMI</string>
+    <string name="ktv_toast_hdmi_turned_on">Skrin HDMI dihidupkan</string>
+    <string name="ktv_toast_hdmi_turned_off">Skrin HDMI dimatikan</string>
+    <string name="ktv_hdmi_standby_hint">Pilih lagu pada skrin sentuh untuk mula</string>
+    <string name="ktv_hdmi_mini_badge">HDMI Segerak</string>
+    <string name="ktv_btn_minimize_label">Kecilkan</string>
+    <string name="ktv_add_song_badge">Nyanyi</string>
+
+    <string name="ktv_settings_title">Tetapan</string>
+    <string name="ktv_settings_btn_desc">Buka tetapan</string>
+    <string name="ktv_settings_back_desc">Kembali</string>
+    <string name="ktv_settings_section_audio">Audio &amp; Latar Belakang</string>
+    <string name="ktv_settings_bg_audio_title">Benarkan main balik audio latar belakang</string>
+    <string name="ktv_settings_bg_audio_summary_on">Dibenarkan: Audio terus dimainkan di latar belakang</string>
+    <string name="ktv_settings_bg_audio_summary_off">Dilarang: Jeda automatik apabila keluar dari aplikasi</string>
+    <string name="ktv_settings_section_playback">Giliran &amp; Main Balik</string>
+    <string name="ktv_settings_prevent_duplicates_title">Elakkan lagu pendua</string>
+    <string name="ktv_settings_prevent_duplicates_summary">Langkau lagu yang sudah ada dalam giliran</string>
+    <string name="ktv_settings_auto_skip_title">Langkau automatik jika ralat</string>
+    <string name="ktv_settings_auto_skip_summary">Terus ke lagu seterusnya jika strim gagal</string>
+    <string name="ktv_settings_newpipe_fallback_title">Sandaran NewPipeExtractor</string>
+    <string name="ktv_settings_newpipe_fallback_summary">Guna NewPipeExtractor secara automatik jika penghurai utama gagal</string>
+
+    <string name="ktv_language_btn_desc">Pilih bahasa</string>
+    <string name="ktv_language_dialog_title">Pilih Bahasa</string>
+    <string name="ktv_language_dialog_subtitle">Ketik bendera untuk menukar bahasa paparan</string>
+    <string name="ktv_language_system">Ikut Sistem</string>
+</resources>

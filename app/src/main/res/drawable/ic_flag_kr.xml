@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="24dp"
+    android:viewportWidth="36"
+    android:viewportHeight="24">
+    <path android:fillColor="#FFFFFF" android:pathData="M0,0h36v24H0z" />
+    <path android:fillColor="#CD2E3A" android:pathData="M18,6.5a5.5,5.5 0 0,1 5.5,5.5a2.75,2.75 0 0,1 -5.5,0a2.75,2.75 0 0,0 -5.5,0a5.5,5.5 0 0,1 5.5,-5.5z" />
+    <path android:fillColor="#0047A0" android:pathData="M18,17.5a5.5,5.5 0 0,1 -5.5,-5.5a2.75,2.75 0 0,1 5.5,0a2.75,2.75 0 0,0 5.5,0a5.5,5.5 0 0,1 -5.5,5.5z" />
+    <!-- Four corner trigrams -->
+    <path android:fillColor="#111111" android:pathData="M6,5.5L10,3.2L10.8,4.4L6.8,6.7zM7.2,7.4L11.2,5.1L12,6.3L8,8.6z" />
+    <path android:fillColor="#111111" android:pathData="M26,3.2L30,5.5L29.2,6.7L25.2,4.4zM24.8,5.1L28.8,7.4L28,8.6L24,6.3z" />
+    <path android:fillColor="#111111" android:pathData="M6,18.5L10,20.8L10.8,19.6L6.8,17.3zM7.2,16.6L11.2,18.9L12,17.7L8,15.4z" />
+    <path android:fillColor="#111111" android:pathData="M26,20.8L30,18.5L29.2,17.3L25.2,19.6zM24.8,18.9L28.8,16.6L28,15.4L24,17.7z" />
+</vector>

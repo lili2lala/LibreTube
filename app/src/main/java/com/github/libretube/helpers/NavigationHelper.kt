@@ -15,6 +15,7 @@ import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.extensions.toID
+import com.github.libretube.ktv.manager.KtvPlaybackManager
 import com.github.libretube.obj.ChannelIdentifier
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.activities.AbstractPlayerHostActivity
@@ -56,6 +57,13 @@ object NavigationHelper {
         forceVideo: Boolean = false,
         audioOnlyPlayerRequested: Boolean = false,
     ) {
+        // When KTV dual-screen mode is active, route online video selections to the independent
+        // KtvPlaybackService + HDMI Presentation pipeline without interrupting touchscreen browsing.
+        if (KtvPlaybackManager.isKtvModeEnabled() && !playerData.isOffline && !playerData.videoId.isNullOrBlank()) {
+            KtvPlaybackManager.onVideoIdClicked(context, playerData.videoId.toID())
+            return
+        }
+
         // attempt to attach to the current media session first by using the corresponding
         // video/audio player instance
         val activity = ContextHelper.unwrapActivity<AbstractPlayerHostActivity>(context)

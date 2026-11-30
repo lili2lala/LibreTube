@@ -38,6 +38,8 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.ktv.manager.KtvPlaybackManager
+import com.github.libretube.ktv.model.toKtvVideo
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.repo.UserDataRepositoryHelper
 import com.github.libretube.ui.adapters.PlaylistAdapter
@@ -258,7 +260,12 @@ class PlaylistFragment : DynamicLayoutManagerFragment(R.layout.fragment_playlist
                 binding.playAll.isGone = true
             } else {
                 binding.playAll.setOnClickListener {
-                    startVideoItemPlayback(getSortedVideos().first().item)
+                    if (KtvPlaybackManager.isKtvModeEnabled()) {
+                        val batch = getSortedVideos().map { it.item.toKtvVideo() }
+                        KtvPlaybackManager.enqueueBatch(requireContext(), batch)
+                    } else {
+                        startVideoItemPlayback(getSortedVideos().first().item)
+                    }
                 }
             }
 
@@ -286,6 +293,10 @@ class PlaylistFragment : DynamicLayoutManagerFragment(R.layout.fragment_playlist
                     binding.bookmark.text = getString(R.string.shuffle)
                     binding.bookmark.setOnClickListener {
                         val queue = playlistFeed.shuffled()
+                        if (KtvPlaybackManager.isKtvModeEnabled()) {
+                            KtvPlaybackManager.enqueueBatch(requireContext(), queue.map { it.toKtvVideo() })
+                            return@setOnClickListener
+                        }
                         PlayingQueue.setStreams(queue)
 
                         navigateVideo(queue.firstOrNull() ?: return@setOnClickListener)
@@ -329,6 +340,11 @@ class PlaylistFragment : DynamicLayoutManagerFragment(R.layout.fragment_playlist
 
     private fun startVideoItemPlayback(streamItem: StreamItem) {
         if (playlistFeed.isEmpty()) return
+
+        if (KtvPlaybackManager.isKtvModeEnabled()) {
+            KtvPlaybackManager.onVideoCardClicked(requireContext(), streamItem.toKtvVideo())
+            return
+        }
 
         val sortedStreams = getSortedVideos()
         PlayingQueue.setStreams(sortedStreams.map { it.item })

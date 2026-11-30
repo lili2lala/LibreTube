@@ -13,4 +13,27 @@
     <color name="ic_torch_background">#F44336</color>
     <color name="shortcut_color">#FF5252</color>
     <color name="splash_screen_icon_color">#FF5252</color>
+
+    <!-- KTV Edition Dark Neon Theme Palette -->
+    <color name="ktv_bg_root">#0B0F19</color>
+    <color name="ktv_bg_topbar">#111727</color>
+    <color name="ktv_bg_surface">#151C2E</color>
+    <color name="ktv_bg_input">#1C253B</color>
+    <color name="ktv_bg_card">#1D263D</color>
+    <color name="ktv_bg_card_stroke">#2E3B59</color>
+    <color name="ktv_bg_control_bar">#101524</color>
+    <color name="ktv_divider">#25304A</color>
+
+    <color name="ktv_text_primary">#F6F8FC</color>
+    <color name="ktv_text_secondary">#9AA8C4</color>
+    <color name="ktv_text_muted">#6D7C99</color>
+
+    <color name="ktv_accent_primary">#FF3D7F</color>
+    <color name="ktv_accent_primary_pressed">#D92B68</color>
+    <color name="ktv_accent_secondary">#00E5FF</color>
+    <color name="ktv_accent_playing">#2EE59D</color>
+
+    <color name="ktv_duration_badge_bg">#CC000000</color>
+    <color name="ktv_live_badge_bg">#E53935</color>
+    <color name="ktv_thumbnail_placeholder">#161E30</color>
 </resources>

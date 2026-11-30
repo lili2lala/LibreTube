@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SkyTube KTV Edition</string>
+    <string name="ktv_brand_short">SkyTube KTV</string>
+    <string name="LIVE">LIVE</string>
+    <string name="error">Error</string>
+    <string name="ok">OK</string>
+    <string name="loading">Loading…</string>
+
+    <string name="search_videos">Search songs, artists, or karaoke…</string>
+    <string name="ktv_search_button">Search</string>
+    <string name="ktv_clear_search_desc">Clear search input</string>
+    <string name="ktv_retry">Retry</string>
+    <string name="ktv_load_more">Loading more songs…</string>
+    <string name="ktv_no_more_results">End of search results</string>
+
+    <string name="ktv_chip_karaoke">KTV Karaoke</string>
+    <string name="ktv_chip_chinese">Mandopop KTV</string>
+    <string name="ktv_chip_cantonese">Cantopop KTV</string>
+    <string name="ktv_chip_trending">Hot Hits KTV</string>
+    <string name="ktv_chip_english">English Karaoke</string>
+
+    <string name="ktv_tab_pending">Pending (%1$d)</string>
+    <string name="ktv_tab_played">Played (%1$d)</string>
+    <string name="ktv_queue_empty_pending">No songs in pending queue.\nTap any video card on the left to queue or play.</string>
+    <string name="ktv_queue_empty_played">No played songs yet.\nSongs that start playing will be recorded here.</string>
+    <string name="ktv_queue_next_button">Next Song</string>
+    <string name="ktv_queue_clear_played">Clear Played</string>
+    <string name="ktv_queue_badge_now">NOW</string>
+    <string name="ktv_action_pin_top">Pin to top</string>
+    <string name="ktv_action_delete">Delete</string>
+    <string name="ktv_action_replay">Replay</string>
+    <string name="ktv_action_drag_reorder">Drag to reorder</string>
+    <string name="ktv_action_move_up">Move up</string>
+    <string name="ktv_action_move_down">Move down</string>
+    <string name="ktv_queue_overlay_button">Queue (%1$d)</string>
+    <string name="ktv_queue_overlay_title">Playback Queue (%1$d)</string>
+    <string name="ktv_queue_overlay_hint">Drag handle or tap ↑↓ to reorder upcoming songs</string>
+    <string name="ktv_queue_overlay_close">Close</string>
+
+    <string name="ktv_toast_added_to_queue">Queued: %1$s</string>
+    <string name="ktv_toast_playing_now">Playing now: %1$s</string>
+    <string name="ktv_toast_pinned_top">Pinned to next up: %1$s</string>
+    <string name="ktv_toast_replayed">Added to queue for replay: %1$s</string>
+    <string name="ktv_toast_played_cleared">Played list cleared</string>
+    <string name="ktv_toast_skipping_error">Playback failed, skipping to next song…</string>
+
+    <string name="ktv_status_ready">Tap a quick category or search YouTube to pick songs</string>
+    <string name="ktv_status_searching">Searching YouTube…</string>
+    <string name="ktv_status_no_results">No matching videos found. Try another keyword.</string>
+    <string name="ktv_status_resolving">Resolving…</string>
+    <string name="ktv_status_preparing">Buffering…</string>
+    <string name="ktv_status_playing">Playing</string>
+    <string name="ktv_status_paused">Paused</string>
+    <string name="ktv_status_ended">Ended</string>
+    <string name="ktv_status_error">Error: %1$s</string>
+    <string name="ktv_now_playing_idle">Idle — Select a song to play</string>
+
+    <string name="ktv_hdmi_single_screen">VGA Single Screen</string>
+    <string name="ktv_hdmi_dual_screen">HDMI %1$s</string>
+    <string name="ktv_hdmi_dual_screen_generic">HDMI Dual Screen</string>
+    <string name="ktv_hdmi_standby_hint">Select a song on the touchscreen to begin</string>
+    <string name="ktv_toast_hdmi_connected">HDMI fullscreen output active (%1$s)</string>
+    <string name="ktv_toast_hdmi_disconnected">HDMI disconnected — switched to VGA single screen</string>
+    <string name="ktv_toast_display_rescan_single">Single-screen VGA mode (no HDMI detected)</string>
+    <string name="ktv_btn_prev_desc">Previous song</string>
+    <string name="ktv_btn_play_pause_desc">Play or pause</string>
+    <string name="ktv_btn_next_desc">Next song</string>
+    <string name="ktv_btn_volume_desc">Adjust volume</string>
+    <string name="ktv_mini_player_expand_desc">Tap to expand video to fullscreen</string>
+    <string name="ktv_fullscreen_restore_desc">Tap to restore video to mini window</string>
+    <string name="ktv_thumbnail_desc">Video thumbnail</string>
+    <string name="ktv_add_song_badge">Sing</string>
+
+    <string name="ktv_error_no_network">No internet connection available</string>
+    <string name="recaptcha_challenge_requested">YouTube requested verification (reCAPTCHA).</string>
+    <string name="video_stream_not_found_with_request_resolution">Could not find any video stream within the requested %1$s-%2$s resolution</string>
+</resources>

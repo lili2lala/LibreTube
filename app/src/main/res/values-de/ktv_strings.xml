@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ktv_ed_live_badge">LIVE</string>
+    <string name="ktv_ed_search_hint">Lieder, Künstler oder Karaoke suchen…</string>
+    <string name="ktv_search_button">Suchen</string>
+    <string name="ktv_retry">Erneut</string>
+    <string name="ktv_load_more">Weitere Lieder werden geladen…</string>
+    <string name="ktv_no_more_results">Ende der Suchergebnisse</string>
+
+    <string name="ktv_chip_karaoke">KTV Karaoke</string>
+    <string name="ktv_chip_chinese">Mandopop KTV</string>
+    <string name="ktv_chip_cantonese">Cantopop KTV</string>
+    <string name="ktv_chip_trending">Top-Hits Karaoke</string>
+    <string name="ktv_chip_english">Englisch Karaoke</string>
+
+    <string name="ktv_tab_play_queue">Warteschlange (%1$d)</string>
+    <string name="ktv_tab_played">Gespielt (%1$d)</string>
+    <string name="ktv_queue_empty_pending">Keine Lieder in der Warteschlange.\nTippe auf eine Karte zum Hinzufügen oder Abspielen.</string>
+    <string name="ktv_queue_empty_played">Noch keine gespielten Titel.</string>
+    <string name="ktv_queue_next_button">Nächster Titel</string>
+    <string name="ktv_queue_clear_played">Verlauf leeren</string>
+    <string name="ktv_queue_badge_now">JETZT</string>
+    <string name="ktv_action_pin_top">Nach oben</string>
+    <string name="ktv_action_delete">Löschen</string>
+    <string name="ktv_action_replay">Nochmal</string>
+    <string name="ktv_queue_overlay_button">Liste (%1$d)</string>
+    <string name="ktv_queue_overlay_title">Warteschlange &amp; Verlauf</string>
+    <string name="ktv_queue_overlay_hint">Ziehen oder ↑↓ tippen, um Titel neu anzuordnen</string>
+    <string name="ktv_queue_overlay_close">Schließen</string>
+
+    <string name="ktv_ed_toast_queued">Eingereiht: %1$s</string>
+    <string name="ktv_ed_toast_playing">Wiedergabe: %1$s</string>
+    <string name="ktv_toast_pinned_top">Als Nächstes fixiert: %1$s</string>
+    <string name="ktv_toast_queue_full">Warteschlange voll (max. %1$d Titel)</string>
+
+    <string name="ktv_status_ready">Kategorie wählen oder auf YouTube suchen</string>
+    <string name="ktv_status_searching">Suche auf YouTube…</string>
+    <string name="ktv_status_no_results">Keine passenden Videos gefunden</string>
+    <string name="ktv_status_preparing">Puffern…</string>
+    <string name="ktv_ed_status_playing">Läuft</string>
+    <string name="ktv_status_paused">Pausiert</string>
+    <string name="ktv_now_playing_idle">Bereit — Wähle ein Lied zum Abspielen</string>
+
+    <string name="ktv_display_label_single">Einzel</string>
+    <string name="ktv_display_label_hdmi">HDMI</string>
+    <string name="ktv_hdmi_menu_on">HDMI-Bildschirm EIN</string>
+    <string name="ktv_hdmi_menu_off">HDMI-Bildschirm AUS</string>
+    <string name="ktv_toast_hdmi_turned_on">HDMI-Ausgabe eingeschaltet</string>
+    <string name="ktv_toast_hdmi_turned_off">HDMI-Ausgabe ausgeschaltet</string>
+    <string name="ktv_hdmi_standby_hint">Wähle ein Lied auf dem Touchscreen</string>
+    <string name="ktv_hdmi_mini_badge">HDMI SYNC</string>
+    <string name="ktv_btn_minimize_label">Mini</string>
+    <string name="ktv_add_song_badge">Singen</string>
+
+    <string name="ktv_settings_title">Einstellungen</string>
+    <string name="ktv_settings_btn_desc">Einstellungen öffnen</string>
+    <string name="ktv_settings_back_desc">Zurück</string>
+    <string name="ktv_settings_section_audio">Audio &amp; Hintergrund</string>
+    <string name="ktv_settings_bg_audio_title">Hintergrund-Audiowiedergabe erlauben</string>
+    <string name="ktv_settings_bg_audio_summary_on">Erlaubt: Audio läuft im Hintergrund weiter</string>
+    <string name="ktv_settings_bg_audio_summary_off">Blockiert: Pausiert automatisch im Hintergrund</string>
+    <string name="ktv_settings_section_playback">Warteschlange &amp; Stream</string>
+    <string name="ktv_settings_prevent_duplicates_title">Doppelte Titel verhindern</string>
+    <string name="ktv_settings_prevent_duplicates_summary">Bereits eingereihte Lieder überspringen</string>
+    <string name="ktv_settings_auto_skip_title">Bei Fehler automatisch überspringen</string>
+    <string name="ktv_settings_auto_skip_summary">Automatisch zum nächsten Lied wechseln</string>
+    <string name="ktv_settings_newpipe_fallback_title">NewPipeExtractor-Fallback</string>
+    <string name="ktv_settings_newpipe_fallback_summary">NewPipeExtractor bei primärem Fehler nutzen</string>
+
+    <string name="ktv_language_btn_desc">Sprache wählen</string>
+    <string name="ktv_language_dialog_title">Sprache wählen</string>
+    <string name="ktv_language_dialog_subtitle">Tippe auf eine Flagge, um die Sprache zu wechseln</string>
+    <string name="ktv_language_system">Systemstandard</string>
+</resources>

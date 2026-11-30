@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/overlayQueueItemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_ktv_queue_item"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="6dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+    <!-- Drag Handle (disabled/hidden for currently playing item) -->
+    <ImageView
+        android:id="@+id/ivDragHandle"
+        android:layout_width="40dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/ktv_action_drag_reorder"
+        android:padding="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_ktv_drag_handle"
+        app:tint="@color/ktv_text_secondary" />
+
+    <!-- Order Index or "播放中" Indicator -->
+    <TextView
+        android:id="@+id/tvOverlayOrderBadge"
+        android:layout_width="36dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/ktv_accent_secondary"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <!-- 16:9 Mini Thumbnail -->
+    <ImageView
+        android:id="@+id/ivOverlayThumbnail"
+        android:layout_width="84dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="4dp"
+        android:background="@color/ktv_thumbnail_placeholder"
+        android:contentDescription="@string/ktv_thumbnail_desc"
+        android:scaleType="centerCrop" />
+
+    <!-- Song Title & Channel / Duration -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="6dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvOverlayTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/ktv_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvOverlayMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/ktv_text_secondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Touch-friendly Up / Down / Pin / Delete controls (48dp height targets) -->
+    <ImageButton
+        android:id="@+id/btnOverlayMoveUp"
+        android:layout_width="44dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/ktv_action_move_up"
+        android:padding="10dp"
+        android:src="@drawable/ic_ktv_arrow_up"
+        app:tint="@color/ktv_text_primary" />
+
+    <ImageButton
+        android:id="@+id/btnOverlayMoveDown"
+        android:layout_width="44dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/ktv_action_move_down"
+        android:padding="10dp"
+        android:src="@drawable/ic_ktv_arrow_down"
+        app:tint="@color/ktv_text_primary" />
+
+    <ImageButton
+        android:id="@+id/btnOverlayPinTop"
+        android:layout_width="44dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/ktv_action_pin_top"
+        android:padding="10dp"
+        android:src="@drawable/ic_ktv_pin_top"
+        app:tint="@color/ktv_accent_secondary" />
+
+    <ImageButton
+        android:id="@+id/btnOverlayDelete"
+        android:layout_width="44dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/ktv_action_delete"
+        android:padding="10dp"
+        android:src="@drawable/ic_ktv_delete"
+        app:tint="@color/ktv_text_secondary" />
+
+</LinearLayout>

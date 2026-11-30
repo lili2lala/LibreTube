@@ -15,6 +15,8 @@ import com.github.libretube.extensions.toID
 import com.github.libretube.extensions.toLocalDate
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
+import com.github.libretube.ktv.manager.KtvPlaybackManager
+import com.github.libretube.ktv.model.toKtvVideo
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.github.libretube.ui.base.BaseActivity
@@ -72,7 +74,11 @@ class WatchHistoryAdapter(
             }
 
             root.setOnClickListener {
-                NavigationHelper.navigateVideo(root.context, PlayerData(video.url?.toID()))
+                if (KtvPlaybackManager.isKtvModeEnabled()) {
+                    KtvPlaybackManager.onVideoCardClicked(root.context, video.toKtvVideo())
+                } else {
+                    NavigationHelper.navigateVideo(root.context, PlayerData(video.url?.toID()))
+                }
             }
 
             val activity = (root.context as BaseActivity)

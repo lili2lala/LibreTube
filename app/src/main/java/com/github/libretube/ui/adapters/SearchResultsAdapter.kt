@@ -20,6 +20,8 @@ import com.github.libretube.extensions.formatShort
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
+import com.github.libretube.ktv.manager.KtvPlaybackManager
+import com.github.libretube.ktv.model.toKtvVideo
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.adapters.callbacks.DiffUtilItemCallback
 import com.github.libretube.ui.base.BaseActivity
@@ -106,7 +108,11 @@ class SearchResultsAdapter(
             ImageHelper.loadImage(item.uploaderAvatar, channelImage, true)
 
             root.setOnClickListener {
-                NavigationHelper.navigateVideo(root.context, PlayerData(item.url, timestamp = timeStamp))
+                if (KtvPlaybackManager.isKtvModeEnabled()) {
+                    KtvPlaybackManager.onVideoCardClicked(root.context, item.toKtvVideo())
+                } else {
+                    NavigationHelper.navigateVideo(root.context, PlayerData(item.url, timestamp = timeStamp))
+                }
             }
 
             val videoId = item.url.toID()

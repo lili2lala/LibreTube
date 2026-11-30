@@ -25,6 +25,10 @@
             app:menu="@menu/action_bar"
             app:title="@string/app_name" />
 
+        <include
+            android:id="@+id/ktvControlBar"
+            layout="@layout/view_ktv_control_bar" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
@@ -37,16 +41,31 @@
         app:menu="@menu/bottom_menu"
         app:labelVisibilityMode="selected" />
 
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragment"
-        android:name="androidx.navigation.fragment.NavHostFragment"
+    <LinearLayout
+        android:id="@+id/mainContentRow"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:defaultNavHost="true"
+        android:orientation="horizontal"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/appBarLayout" />
+        app:layout_constraintTop_toBottomOf="@id/appBarLayout">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/fragment"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:defaultNavHost="true" />
+
+        <include
+            android:id="@+id/ktvSideQueuePanel"
+            layout="@layout/view_ktv_side_queue_panel"
+            android:layout_width="320dp"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <FrameLayout
         android:id="@+id/container"

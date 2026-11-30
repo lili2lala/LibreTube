@@ -5,4 +5,30 @@
     <dimen name="normal_button_margin_bottom">8dp</dimen>
     <dimen name="normal_button_margin_end">8dp</dimen>
     <item name="landscape_player_constraint_width_percentage" format="float" type="dimen">0.65</item>
+
+    <!-- KTV Edition Base / Compact dimensions -->
+    <dimen name="ktv_screen_padding">10dp</dimen>
+    <dimen name="ktv_panel_gap">10dp</dimen>
+    <dimen name="ktv_top_bar_height">56dp</dimen>
+    <dimen name="ktv_chip_bar_height">40dp</dimen>
+    <dimen name="ktv_bottom_bar_height">74dp</dimen>
+
+    <dimen name="ktv_card_corner_radius">10dp</dimen>
+    <dimen name="ktv_card_spacing">6dp</dimen>
+    <dimen name="ktv_card_min_width">210dp</dimen>
+    <dimen name="ktv_card_padding">8dp</dimen>
+
+    <dimen name="ktv_touch_target_min">48dp</dimen>
+    <dimen name="ktv_control_button_size">48dp</dimen>
+    <dimen name="ktv_preview_width">104dp</dimen>
+    <dimen name="ktv_preview_height">58dp</dimen>
+
+    <dimen name="ktv_text_brand">16sp</dimen>
+    <dimen name="ktv_text_search">14sp</dimen>
+    <dimen name="ktv_text_chip">13sp</dimen>
+    <dimen name="ktv_text_card_title">13sp</dimen>
+    <dimen name="ktv_text_card_subtitle">11sp</dimen>
+    <dimen name="ktv_text_tab">14sp</dimen>
+    <dimen name="ktv_text_now_playing">14sp</dimen>
+    <dimen name="ktv_text_time">12sp</dimen>
 </resources>

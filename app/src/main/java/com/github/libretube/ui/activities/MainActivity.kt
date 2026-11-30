@@ -2,6 +2,7 @@ package com.github.libretube.ui.activities
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
@@ -10,7 +11,9 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.view.WindowManager
 import android.widget.ScrollView
+import android.widget.SeekBar
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.widget.SearchView
@@ -24,13 +27,19 @@ import androidx.core.view.children
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.get
 import androidx.core.view.isNotEmpty
+import androidx.core.view.isVisible
 import androidx.core.view.size
+import androidx.core.view.updateLayoutParams
 import androidx.core.widget.NestedScrollView
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.onNavDestinationSelected
 import androidx.navigation.ui.setupWithNavController
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.github.libretube.BuildConfig
 import com.github.libretube.NavDirections
@@ -52,6 +61,20 @@ import com.github.libretube.helpers.NavigationHelper
 import com.github.libretube.helpers.NetworkHelper
 import com.github.libretube.helpers.PreferenceHelper
 import com.github.libretube.helpers.ThemeHelper
+import com.github.libretube.ktv.compat.KtvPlatformCompatFactory
+import com.github.libretube.ktv.display.KtvDisplayController
+import com.github.libretube.ktv.manager.KtvPlaybackManager
+import com.github.libretube.ktv.model.KtvDisplayStatus
+import com.github.libretube.ktv.model.KtvLayoutMetrics
+import com.github.libretube.ktv.model.KtvOrientationMode
+import com.github.libretube.ktv.model.KtvPlaybackState
+import com.github.libretube.ktv.model.KtvPlayerStatus
+import com.github.libretube.ktv.model.KtvVgaScreenProfile
+import com.github.libretube.ktv.ui.KtvLibrarySongAdapter
+import com.github.libretube.ktv.ui.KtvQueueAdapter
+import com.github.libretube.ktv.ui.KtvQueueBottomSheet
+import com.github.libretube.ktv.ui.KtvQuickSearchDialog
+import com.github.libretube.ktv.ui.KtvUiFormatters
 import com.github.libretube.obj.ChannelIdentifier
 import com.github.libretube.parcelable.PlayerData
 import com.github.libretube.ui.dialogs.ErrorDialog
@@ -78,6 +101,25 @@ class MainActivity : AbstractPlayerHostActivity() {
     private var startFragmentId = R.id.homeFragment
 
     private val subscriptionsViewModel: SubscriptionsViewModel by viewModels()
+
+    // KTV dual-screen HDMI presentation controller (ExoPlayer lifecycle stays in KtvPlaybackService)
+    private val ktvPlatformCompat by lazy { KtvPlatformCompatFactory.create() }
+    private var ktvDisplayController: KtvDisplayController? = null
+    private var suppressKtvModeSwitchCallback = false
+    private var suppressSideDuplicatesSwitchCallback = false
+    private enum class SideDockTab {
+        QUEUE,
+        FAVORITES,
+        HISTORY
+    }
+
+    private var sideQueueAdapter: KtvQueueAdapter? = null
+    private var sideLibraryAdapter: KtvLibrarySongAdapter? = null
+    private var sideQueueTouchHelper: ItemTouchHelper? = null
+    private var activeSideDockTab: SideDockTab = SideDockTab.QUEUE
+    private var lastAppliedVgaProfile: KtvVgaScreenProfile? = null
+    private var isSideUserSeeking = false
+    private var latestSideDurationMs = 0L
 
     // search related stuff
     private lateinit var searchView: SearchView
@@ -240,6 +282,512 @@ class MainActivity : AbstractPlayerHostActivity() {
         loadIntentData()
 
         showUserInfoDialogIfNeeded()
+
+        setupKtvDualScreenUi()
+    }
+
+    override fun requestOrientationChange() {
+        val state = KtvPlaybackManager.state.value
+        requestedOrientation = if (state.ktvModeEnabled) {
+            state.vgaOrientationMode.toRequestedOrientation()
+        } else {
+            screenOrientationPref
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (::binding.isInitialized) {
+            refreshVgaScreenAdaptation()
+            ktvDisplayController?.refreshPresentation()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        ktvDisplayController?.start()
+        refreshVgaScreenAdaptation()
+    }
+
+    override fun onStop() {
+        ktvDisplayController?.stop()
+        super.onStop()
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.action_ktv_queue) {
+            openKtvQueueSheet()
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun setupKtvDualScreenUi() {
+        ktvDisplayController = KtvDisplayController(this, ktvPlatformCompat)
+
+        val ktvBar = binding.ktvControlBar
+        ktvBar.ktvModeSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (!suppressKtvModeSwitchCallback) {
+                KtvPlaybackManager.setKtvModeEnabled(isChecked)
+                requestOrientationChange()
+                refreshVgaScreenAdaptation()
+            }
+        }
+        ktvBar.ktvQuickSearchBtn.setOnClickListener {
+            if (supportFragmentManager.findFragmentByTag(KtvQuickSearchDialog.TAG) == null) {
+                KtvQuickSearchDialog().show(supportFragmentManager, KtvQuickSearchDialog.TAG)
+            }
+        }
+        ktvBar.ktvOrientationBtn.setOnClickListener {
+            KtvPlaybackManager.cycleVgaOrientationMode()
+            requestOrientationChange()
+        }
+        ktvBar.ktvReplayBtn.setOnClickListener {
+            KtvPlaybackManager.replayCurrent()
+        }
+        ktvBar.ktvPlayPauseBtn.setOnClickListener {
+            KtvPlaybackManager.togglePlayPause()
+        }
+        ktvBar.ktvSkipBtn.setOnClickListener {
+            KtvPlaybackManager.skipCurrent()
+        }
+        ktvBar.ktvOpenQueueBtn.setOnClickListener {
+            openKtvQueueSheet()
+        }
+        ktvBar.ktvNowPlayingRow.setOnClickListener {
+            openKtvQueueSheet()
+        }
+        ktvBar.ktvAudioModeBtn.setOnClickListener {
+            KtvPlaybackManager.cycleAudioChannelMode()
+        }
+        ktvBar.ktvMuteBtn.setOnClickListener {
+            KtvPlaybackManager.toggleMute()
+        }
+        ktvBar.ktvSubtitleBtn.setOnClickListener {
+            KtvPlaybackManager.toggleSubtitles()
+        }
+        ktvBar.ktvHdmiScaleBtn.setOnClickListener {
+            KtvPlaybackManager.toggleHdmiResizeMode()
+        }
+
+        setupSideQueuePanel()
+
+        // Re-evaluate adaptive VGA layout whenever window dimensions change (e.g. 1280x720, 1280x800, 1920x1080 or rotation).
+        binding.root.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+            val widthChanged = (right - left) != (oldRight - oldLeft)
+            val heightChanged = (bottom - top) != (oldBottom - oldTop)
+            if (widthChanged || heightChanged) {
+                refreshVgaScreenAdaptation()
+            }
+        }
+
+        requestOrientationChange()
+        refreshVgaScreenAdaptation()
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                KtvPlaybackManager.state.collect { state ->
+                    updateKtvKeepScreenOn(state)
+                    renderKtvControlBar(state)
+                    renderSideQueuePanel(state)
+                    ktvDisplayController?.onPlaybackStateUpdated(state)
+                }
+            }
+        }
+    }
+
+    private fun updateKtvKeepScreenOn(state: KtvPlaybackState) {
+        if (state.ktvModeEnabled && state.hasActivePlayback) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    private fun setupSideQueuePanel() {
+        val sidePanel = binding.ktvSideQueuePanel
+        val touchCallback = object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.UP or ItemTouchHelper.DOWN,
+            0
+        ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean {
+                val from = viewHolder.bindingAdapterPosition
+                val to = target.bindingAdapterPosition
+                if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return false
+                KtvPlaybackManager.moveQueueItem(from, to)
+                return true
+            }
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {}
+        }
+        val touchHelper = ItemTouchHelper(touchCallback)
+        sideQueueTouchHelper = touchHelper
+
+        val adapter = KtvQueueAdapter(
+            onPinToTop = { index -> KtvPlaybackManager.pinToTop(index) },
+            onMoveUp = { index -> KtvPlaybackManager.moveQueueItem(index, index - 1) },
+            onMoveDown = { index -> KtvPlaybackManager.moveQueueItem(index, index + 1) },
+            onRemove = { index -> KtvPlaybackManager.removeFromQueue(index) },
+            onStartDrag = { holder -> touchHelper.startDrag(holder) }
+        )
+        sideQueueAdapter = adapter
+
+        sidePanel.ktvSideQueueRecycler.apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            this.adapter = adapter
+        }
+        touchHelper.attachToRecyclerView(sidePanel.ktvSideQueueRecycler)
+
+        val libAdapter = KtvLibrarySongAdapter(
+            onEnqueue = { video -> KtvPlaybackManager.onVideoCardClicked(this, video) },
+            onInsertNext = { video -> KtvPlaybackManager.enqueueNext(this, video) },
+            onToggleFavorite = { video -> KtvPlaybackManager.toggleFavorite(video) }
+        )
+        sideLibraryAdapter = libAdapter
+        sidePanel.ktvSideLibraryRecycler.apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            this.adapter = libAdapter
+        }
+
+        sidePanel.ktvSideReplayBtn.setOnClickListener {
+            KtvPlaybackManager.replayCurrent()
+        }
+        sidePanel.ktvSidePlayPauseBtn.setOnClickListener {
+            KtvPlaybackManager.togglePlayPause()
+        }
+        sidePanel.ktvSideSkipBtn.setOnClickListener {
+            KtvPlaybackManager.skipCurrent()
+        }
+        sidePanel.ktvSideStopBtn.setOnClickListener {
+            KtvPlaybackManager.stopPlayback()
+        }
+        sidePanel.ktvSideMuteBtn.setOnClickListener {
+            KtvPlaybackManager.toggleMute()
+        }
+        sidePanel.ktvSideRetryBtn.setOnClickListener {
+            KtvPlaybackManager.retryCurrent()
+        }
+        sidePanel.ktvSidePitchDownBtn.setOnClickListener {
+            KtvPlaybackManager.shiftPitch(-1)
+        }
+        sidePanel.ktvSidePitchResetBtn.setOnClickListener {
+            KtvPlaybackManager.resetPitch()
+        }
+        sidePanel.ktvSidePitchUpBtn.setOnClickListener {
+            KtvPlaybackManager.shiftPitch(+1)
+        }
+        sidePanel.ktvSideSpeedBtn.setOnClickListener {
+            KtvPlaybackManager.cyclePlaybackSpeed()
+        }
+        sidePanel.ktvSideFavoriteBtn.setOnClickListener {
+            KtvPlaybackManager.toggleCurrentFavorite()
+        }
+        sidePanel.ktvSideAudioModeBtn.setOnClickListener {
+            KtvPlaybackManager.cycleAudioChannelMode()
+        }
+        sidePanel.ktvSideSubtitleBtn.setOnClickListener {
+            KtvPlaybackManager.toggleSubtitles()
+        }
+        sidePanel.ktvSideHdmiScaleBtn.setOnClickListener {
+            KtvPlaybackManager.toggleHdmiResizeMode()
+        }
+        sidePanel.ktvSideShuffleBtn.setOnClickListener {
+            KtvPlaybackManager.shuffleQueue()
+        }
+        sidePanel.ktvSideSeekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (fromUser && latestSideDurationMs > 0L) {
+                    val previewMs = (latestSideDurationMs * progress) / SIDE_SEEK_BAR_MAX
+                    sidePanel.ktvSideCurrentTime.text = KtvUiFormatters.formatTimeMs(previewMs)
+                }
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {
+                isSideUserSeeking = true
+            }
+
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {
+                isSideUserSeeking = false
+                val progress = seekBar?.progress ?: return
+                if (latestSideDurationMs > 0L) {
+                    val targetMs = (latestSideDurationMs * progress) / SIDE_SEEK_BAR_MAX
+                    KtvPlaybackManager.seekTo(targetMs)
+                }
+            }
+        })
+        sidePanel.ktvSidePreventDuplicatesSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (!suppressSideDuplicatesSwitchCallback) {
+                KtvPlaybackManager.setPreventDuplicates(isChecked)
+            }
+        }
+        sidePanel.ktvSideClearQueueBtn.setOnClickListener {
+            if (activeSideDockTab == SideDockTab.HISTORY) {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.ktv_clear_history)
+                    .setMessage(R.string.ktv_clear_history_confirm)
+                    .setPositiveButton(R.string.okay) { _, _ -> KtvPlaybackManager.clearHistory() }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            } else {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.ktv_clear_queue)
+                    .setMessage(R.string.ktv_clear_queue_confirm)
+                    .setPositiveButton(R.string.okay) { _, _ -> KtvPlaybackManager.clearQueue() }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            }
+        }
+        sidePanel.ktvSideTabGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            activeSideDockTab = when (checkedId) {
+                R.id.ktvSideTabFavoritesBtn -> SideDockTab.FAVORITES
+                R.id.ktvSideTabHistoryBtn -> SideDockTab.HISTORY
+                else -> SideDockTab.QUEUE
+            }
+            renderSideDockList(KtvPlaybackManager.state.value)
+        }
+    }
+
+    private fun refreshVgaScreenAdaptation() {
+        if (!::binding.isInitialized) return
+        val ktvEnabled = KtvPlaybackManager.state.value.ktvModeEnabled
+        val profile = KtvLayoutMetrics.resolveVgaProfile(this, ktvPlatformCompat, ktvEnabled)
+        KtvPlaybackManager.updateVgaScreenProfile(profile)
+
+        if (profile == lastAppliedVgaProfile) return
+        lastAppliedVgaProfile = profile
+
+        val sidePanelView = binding.ktvSideQueuePanel.root
+        sidePanelView.isVisible = profile.useSideQueuePanel
+        if (profile.useSideQueuePanel) {
+            val density = resources.displayMetrics.density
+            val targetWidthPx = (profile.sideQueuePanelWidthDp * density).toInt()
+            if (sidePanelView.layoutParams.width != targetWidthPx) {
+                sidePanelView.updateLayoutParams {
+                    width = targetWidthPx
+                }
+            }
+        }
+
+        // In wide landscape with docked side queue panel, collapse the duplicate now-playing & tool rows
+        // in the top bar to preserve vertical space for video cards (especially on 1280x720).
+        binding.ktvControlBar.ktvNowPlayingRow.isVisible = !profile.useSideQueuePanel
+        binding.ktvControlBar.ktvCompactToolsRow.isVisible = !profile.useSideQueuePanel
+
+        val verticalPaddingPx = ((if (profile.compactControlBar) 4 else 8) * resources.displayMetrics.density).toInt()
+        val horizontalPaddingPx = (12 * resources.displayMetrics.density).toInt()
+        binding.ktvControlBar.ktvControlBarContent.setPadding(
+            horizontalPaddingPx,
+            verticalPaddingPx,
+            horizontalPaddingPx,
+            verticalPaddingPx
+        )
+    }
+
+    private fun renderKtvControlBar(state: KtvPlaybackState) {
+        val ktvBar = binding.ktvControlBar
+
+        suppressKtvModeSwitchCallback = true
+        ktvBar.ktvModeSwitch.isChecked = state.ktvModeEnabled
+        suppressKtvModeSwitchCallback = false
+
+        ktvBar.ktvOrientationBtn.text = when (state.vgaOrientationMode) {
+            KtvOrientationMode.AUTO -> getString(R.string.ktv_orientation_auto)
+            KtvOrientationMode.LANDSCAPE -> getString(R.string.ktv_orientation_landscape)
+            KtvOrientationMode.PORTRAIT -> getString(R.string.ktv_orientation_portrait)
+        }
+
+        if (state.displayStatus == KtvDisplayStatus.INDEPENDENT_HDMI_CONNECTED) {
+            ktvBar.ktvDisplayStatusIcon.setImageResource(R.drawable.ic_device)
+            val displayName = state.externalDisplayName.orEmpty()
+            val resolution = state.externalDisplayResolution?.formatWithRefreshRate()
+            ktvBar.ktvDisplayStatusText.text = if (resolution != null) {
+                getString(R.string.ktv_display_hdmi_connected_with_res, displayName, resolution)
+            } else {
+                getString(R.string.ktv_display_hdmi_connected, displayName)
+            }
+        } else {
+            ktvBar.ktvDisplayStatusIcon.setImageResource(R.drawable.ic_warning)
+            ktvBar.ktvDisplayStatusText.text =
+                state.displayLimitationMessage ?: getString(R.string.ktv_display_mirroring_limitation)
+        }
+
+        val vgaProfile = state.vgaScreenProfile
+        if (vgaProfile != null) {
+            val orientationLabel = if (vgaProfile.isLandscape) {
+                getString(R.string.ktv_orientation_landscape)
+            } else {
+                getString(R.string.ktv_orientation_portrait)
+            }
+            ktvBar.ktvVgaResolutionText.isVisible = true
+            ktvBar.ktvVgaResolutionText.text = getString(
+                R.string.ktv_vga_status_format,
+                vgaProfile.resolution.formatCompact(),
+                orientationLabel
+            )
+        } else {
+            ktvBar.ktvVgaResolutionText.isVisible = false
+        }
+
+        val current = state.currentVideo
+        ktvBar.ktvCurrentTitle.text = current?.title ?: getString(R.string.ktv_idle_now_playing)
+        ktvBar.ktvCurrentSubtitle.text = KtvUiFormatters.formatMetaStatus(this, state)
+
+        ktvBar.ktvReplayBtn.isEnabled = current != null
+        ktvBar.ktvReplayBtn.alpha = if (current != null) 1f else 0.35f
+        ktvBar.ktvPlayPauseBtn.setImageResource(
+            if (state.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
+        )
+        ktvBar.ktvSkipBtn.isEnabled = current != null || state.upNextQueue.isNotEmpty()
+        ktvBar.ktvOpenQueueBtn.text = getString(R.string.ktv_queue_button_format, state.upNextQueue.size)
+
+        ktvBar.ktvAudioModeBtn.setText(KtvUiFormatters.audioModeLabelRes(state.audioChannelMode))
+        ktvBar.ktvMuteBtn.setImageResource(
+            if (state.isMuted) R.drawable.ic_volume_off else R.drawable.ic_volume_up
+        )
+        ktvBar.ktvSubtitleBtn.setText(
+            if (state.subtitlesEnabled) R.string.ktv_subtitles_on else R.string.ktv_subtitles_off
+        )
+        ktvBar.ktvHdmiScaleBtn.setText(KtvUiFormatters.hdmiScaleLabelRes(state.hdmiResizeMode))
+        ktvBar.ktvHdmiScaleBtn.setIconResource(KtvUiFormatters.hdmiScaleIconRes(state.hdmiResizeMode))
+    }
+
+    private fun renderSideQueuePanel(state: KtvPlaybackState) {
+        val sidePanel = binding.ktvSideQueuePanel
+        if (state.displayStatus == KtvDisplayStatus.INDEPENDENT_HDMI_CONNECTED) {
+            sidePanel.ktvSideHdmiIcon.setImageResource(R.drawable.ic_device)
+            val displayName = state.externalDisplayName.orEmpty()
+            val resolution = state.externalDisplayResolution?.formatWithRefreshRate()
+            sidePanel.ktvSideHdmiStatus.text = if (resolution != null) {
+                getString(R.string.ktv_display_hdmi_connected_with_res, displayName, resolution)
+            } else {
+                getString(R.string.ktv_display_hdmi_connected, displayName)
+            }
+        } else {
+            sidePanel.ktvSideHdmiIcon.setImageResource(R.drawable.ic_warning)
+            sidePanel.ktvSideHdmiStatus.text =
+                state.displayLimitationMessage ?: getString(R.string.ktv_display_mirroring_limitation)
+        }
+
+        val current = state.currentVideo
+        sidePanel.ktvSideCurrentTitle.text = current?.title ?: getString(R.string.ktv_idle_now_playing)
+        sidePanel.ktvSideCurrentMeta.text = KtvUiFormatters.formatMetaStatus(this, state)
+
+        latestSideDurationMs = state.durationMs
+        sidePanel.ktvSideTotalTime.text = KtvUiFormatters.formatTimeMs(state.durationMs)
+        sidePanel.ktvSideSeekBar.isEnabled = current != null && state.durationMs > 0L
+        if (!isSideUserSeeking) {
+            sidePanel.ktvSideCurrentTime.text = KtvUiFormatters.formatTimeMs(state.currentPositionMs)
+            val progress = if (state.durationMs > 0L) {
+                ((state.currentPositionMs * SIDE_SEEK_BAR_MAX) / state.durationMs).toInt()
+                    .coerceIn(0, SIDE_SEEK_BAR_MAX)
+            } else {
+                0
+            }
+            sidePanel.ktvSideSeekBar.progress = progress
+        }
+
+        sidePanel.ktvSideReplayBtn.isEnabled = current != null
+        sidePanel.ktvSideReplayBtn.alpha = if (current != null) 1f else 0.35f
+        sidePanel.ktvSidePlayPauseBtn.setImageResource(
+            if (state.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
+        )
+        sidePanel.ktvSideSkipBtn.isEnabled = current != null || state.upNextQueue.isNotEmpty()
+        sidePanel.ktvSideStopBtn.isEnabled = current != null
+        sidePanel.ktvSideRetryBtn.isVisible = current != null && state.playerStatus == KtvPlayerStatus.ERROR
+        sidePanel.ktvSideMuteBtn.setImageResource(
+            if (state.isMuted) R.drawable.ic_volume_off else R.drawable.ic_volume_up
+        )
+
+        sidePanel.ktvSidePitchResetBtn.text =
+            KtvUiFormatters.formatPitchSemitones(this, state.pitchSemitones)
+        sidePanel.ktvSideSpeedBtn.text = KtvUiFormatters.formatSpeed(state.playbackSpeed)
+        sidePanel.ktvSideFavoriteBtn.isEnabled = current != null
+        sidePanel.ktvSideFavoriteBtn.alpha = if (current != null) 1f else 0.35f
+        sidePanel.ktvSideFavoriteBtn.setImageResource(
+            if (state.isCurrentFavorite) R.drawable.ic_bookmark else R.drawable.ic_bookmark_outlined
+        )
+
+        sidePanel.ktvSideAudioModeBtn.setText(KtvUiFormatters.audioModeLabelRes(state.audioChannelMode))
+        sidePanel.ktvSideSubtitleBtn.setText(
+            if (state.subtitlesEnabled) R.string.ktv_subtitles_on else R.string.ktv_subtitles_off
+        )
+        sidePanel.ktvSideHdmiScaleBtn.setText(KtvUiFormatters.hdmiScaleLabelRes(state.hdmiResizeMode))
+        sidePanel.ktvSideHdmiScaleBtn.setIconResource(KtvUiFormatters.hdmiScaleIconRes(state.hdmiResizeMode))
+
+        suppressSideDuplicatesSwitchCallback = true
+        sidePanel.ktvSidePreventDuplicatesSwitch.isChecked = state.preventDuplicates
+        suppressSideDuplicatesSwitchCallback = false
+
+        sidePanel.ktvSideShuffleBtn.isEnabled = state.upNextQueue.size >= 2
+        sidePanel.ktvSideShuffleBtn.alpha = if (state.upNextQueue.size >= 2) 1f else 0.35f
+        sidePanel.ktvSideTabQueueBtn.text = getString(R.string.ktv_tab_queue, state.upNextQueue.size)
+        sidePanel.ktvSideTabFavoritesBtn.text = getString(R.string.ktv_tab_favorites, state.favorites.size)
+        sidePanel.ktvSideTabHistoryBtn.text = getString(R.string.ktv_tab_history, state.history.size)
+
+        renderSideDockList(state)
+    }
+
+    private fun renderSideDockList(state: KtvPlaybackState) {
+        val sidePanel = binding.ktvSideQueuePanel
+        val favoriteIds = state.favorites.mapTo(HashSet()) { it.videoId }
+        when (activeSideDockTab) {
+            SideDockTab.QUEUE -> {
+                sidePanel.ktvSideClearQueueBtn.isEnabled = state.upNextQueue.isNotEmpty()
+                sidePanel.ktvSideClearQueueBtn.alpha = if (state.upNextQueue.isNotEmpty()) 1f else 0.35f
+                sidePanel.ktvSideLibraryRecycler.isVisible = false
+                sidePanel.ktvSideQueueRecycler.isVisible = state.upNextQueue.isNotEmpty()
+                sidePanel.ktvSideEmptyQueueText.isVisible = state.upNextQueue.isEmpty()
+                sidePanel.ktvSideEmptyQueueText.setText(R.string.ktv_queue_empty)
+                sideQueueAdapter?.submitList(state.upNextQueue)
+            }
+
+            SideDockTab.FAVORITES -> {
+                sidePanel.ktvSideClearQueueBtn.isEnabled = false
+                sidePanel.ktvSideClearQueueBtn.alpha = 0.35f
+                sidePanel.ktvSideQueueRecycler.isVisible = false
+                sidePanel.ktvSideLibraryRecycler.isVisible = state.favorites.isNotEmpty()
+                sidePanel.ktvSideEmptyQueueText.isVisible = state.favorites.isEmpty()
+                sidePanel.ktvSideEmptyQueueText.setText(R.string.ktv_favorites_empty)
+                sideLibraryAdapter?.submitList(
+                    state.favorites.map { KtvLibrarySongAdapter.LibrarySongUiItem(it, isFavorite = true) }
+                )
+            }
+
+            SideDockTab.HISTORY -> {
+                sidePanel.ktvSideClearQueueBtn.isEnabled = state.history.isNotEmpty()
+                sidePanel.ktvSideClearQueueBtn.alpha = if (state.history.isNotEmpty()) 1f else 0.35f
+                sidePanel.ktvSideQueueRecycler.isVisible = false
+                sidePanel.ktvSideLibraryRecycler.isVisible = state.history.isNotEmpty()
+                sidePanel.ktvSideEmptyQueueText.isVisible = state.history.isEmpty()
+                sidePanel.ktvSideEmptyQueueText.setText(R.string.ktv_history_empty)
+                sideLibraryAdapter?.submitList(
+                    state.history.map {
+                        KtvLibrarySongAdapter.LibrarySongUiItem(it, isFavorite = it.videoId in favoriteIds)
+                    }
+                )
+            }
+        }
+    }
+
+    private fun openKtvQueueSheet() {
+        if (supportFragmentManager.findFragmentByTag(KtvQueueBottomSheet.TAG) == null) {
+            KtvQueueBottomSheet().show(supportFragmentManager, KtvQueueBottomSheet.TAG)
+        }
+    }
+
+    fun submitKtvQuickSearch(query: String) {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return
+        if (this::searchItem.isInitialized && searchItem.isActionViewExpanded) {
+            searchItem.collapseActionView()
+        }
+        navController.navigate(NavDirections.showSearchResults(trimmed))
+        addSearchQueryToHistory(trimmed)
     }
 
     /**
@@ -653,13 +1201,61 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
         // don't forward key events to the player while the search text input is used
-        if (searchItem.isActionViewExpanded) return false
+        if (this::searchItem.isInitialized && searchItem.isActionViewExpanded) return false
+
+        if (KtvPlaybackManager.isKtvModeEnabled() && handleKtvRemoteKey(keyCode)) {
+            return true
+        }
 
         if (runOnPlayerFragment { this@runOnPlayerFragment.onKeyUp(keyCode, event) }) {
             return true
         }
 
         return super.onKeyUp(keyCode, event)
+    }
+
+    private fun handleKtvRemoteKey(keyCode: Int): Boolean {
+        return when (keyCode) {
+            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+            KeyEvent.KEYCODE_MEDIA_PLAY,
+            KeyEvent.KEYCODE_MEDIA_PAUSE -> {
+                KtvPlaybackManager.togglePlayPause()
+                true
+            }
+
+            KeyEvent.KEYCODE_MEDIA_NEXT -> {
+                KtvPlaybackManager.skipCurrent()
+                true
+            }
+
+            KeyEvent.KEYCODE_MEDIA_PREVIOUS -> {
+                KtvPlaybackManager.replayCurrent()
+                true
+            }
+
+            KeyEvent.KEYCODE_MEDIA_STOP -> {
+                KtvPlaybackManager.stopPlayback()
+                true
+            }
+
+            KeyEvent.KEYCODE_VOLUME_MUTE,
+            KeyEvent.KEYCODE_MUTE -> {
+                KtvPlaybackManager.toggleMute()
+                true
+            }
+
+            KeyEvent.KEYCODE_CAPTIONS -> {
+                KtvPlaybackManager.toggleSubtitles()
+                true
+            }
+
+            KeyEvent.KEYCODE_MEDIA_AUDIO_TRACK -> {
+                KtvPlaybackManager.cycleAudioChannelMode()
+                true
+            }
+
+            else -> false
+        }
     }
 
     fun startPlaylistExport(
@@ -729,5 +1325,6 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     companion object {
         const val MINIMUM_SCREEN_SIZE_TABLET = 600
+        private const val SIDE_SEEK_BAR_MAX = 1000
     }
 }

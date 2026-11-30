@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ktv_ed_live_badge">라이브</string>
+    <string name="ktv_ed_search_hint">곡명, 가수 또는 노래방 반주 검색…</string>
+    <string name="ktv_search_button">검색</string>
+    <string name="ktv_retry">다시 시도</string>
+    <string name="ktv_load_more">더 불러오는 중…</string>
+    <string name="ktv_no_more_results">더 이상 검색 결과가 없습니다</string>
+
+    <string name="ktv_chip_karaoke">노래방 반주</string>
+    <string name="ktv_chip_chinese">중국어 KTV</string>
+    <string name="ktv_chip_cantonese">광둥어 KTV</string>
+    <string name="ktv_chip_trending">인기곡 노래방</string>
+    <string name="ktv_chip_english">팝송 Karaoke</string>
+
+    <string name="ktv_tab_play_queue">재생 대기열 (%1$d)</string>
+    <string name="ktv_tab_played">재생 기록 (%1$d)</string>
+    <string name="ktv_queue_empty_pending">예약된 곡이 없습니다\n영상 카드를 눌러 예약하거나 바로 재생하세요</string>
+    <string name="ktv_queue_empty_played">재생한 곡이 아직 없습니다</string>
+    <string name="ktv_queue_next_button">다음 곡</string>
+    <string name="ktv_queue_clear_played">기록 지우기</string>
+    <string name="ktv_queue_badge_now">재생 중</string>
+    <string name="ktv_action_pin_top">우선 예약</string>
+    <string name="ktv_action_delete">삭제</string>
+    <string name="ktv_action_replay">다시 부르기</string>
+    <string name="ktv_queue_overlay_button">대기열 (%1$d)</string>
+    <string name="ktv_queue_overlay_title">재생 대기열 및 기록</string>
+    <string name="ktv_queue_overlay_hint">드래그하거나 ↑↓ 버튼으로 곡 순서를 변경하세요</string>
+    <string name="ktv_queue_overlay_close">닫기</string>
+
+    <string name="ktv_ed_toast_queued">대기열에 추가됨: %1$s</string>
+    <string name="ktv_ed_toast_playing">재생 시작: %1$s</string>
+    <string name="ktv_toast_pinned_top">다음 곡으로 고정됨: %1$s</string>
+    <string name="ktv_toast_queue_full">대기열이 가득 찼습니다 (최대 %1$d곡)</string>
+
+    <string name="ktv_status_ready">카테고리를 선택하거나 키워드로 노래를 검색하세요</string>
+    <string name="ktv_status_searching">YouTube 검색 중…</string>
+    <string name="ktv_status_no_results">일치하는 영상을 찾지 못했습니다</string>
+    <string name="ktv_status_preparing">버퍼링 중…</string>
+    <string name="ktv_ed_status_playing">재생 중</string>
+    <string name="ktv_status_paused">일시정지</string>
+    <string name="ktv_now_playing_idle">대기 중 — 재생할 곡을 선택하세요</string>
+
+    <string name="ktv_display_label_single">단일 화면</string>
+    <string name="ktv_display_label_hdmi">HDMI</string>
+    <string name="ktv_hdmi_menu_on">HDMI 화면 켜기</string>
+    <string name="ktv_hdmi_menu_off">HDMI 화면 끄기</string>
+    <string name="ktv_toast_hdmi_turned_on">HDMI 출력이 켜졌습니다</string>
+    <string name="ktv_toast_hdmi_turned_off">HDMI 출력이 꺼졌습니다</string>
+    <string name="ktv_hdmi_standby_hint">터치스크린에서 노래를 선택해 시작하세요</string>
+    <string name="ktv_hdmi_mini_badge">HDMI 동기화</string>
+    <string name="ktv_btn_minimize_label">축소</string>
+    <string name="ktv_add_song_badge">예약</string>
+
+    <string name="ktv_settings_title">설정</string>
+    <string name="ktv_settings_btn_desc">설정 열기</string>
+    <string name="ktv_settings_back_desc">뒤로</string>
+    <string name="ktv_settings_section_audio">오디오 및 백그라운드 재생</string>
+    <string name="ktv_settings_bg_audio_title">백그라운드 오디오 재생 허용</string>
+    <string name="ktv_settings_bg_audio_summary_on">허용: 앱이 백그라운드에 있어도 오디오를 계속 재생합니다</string>
+    <string name="ktv_settings_bg_audio_summary_off">금지: 앱을 벗어나면 재생을 자동으로 일시정지합니다</string>
+    <string name="ktv_settings_section_playback">대기열 및 스트림 재생</string>
+    <string name="ktv_settings_prevent_duplicates_title">중복 예약 방지</string>
+    <string name="ktv_settings_prevent_duplicates_summary">이미 재생 중이거나 대기열에 있는 곡은 건너뜁니다</string>
+    <string name="ktv_settings_auto_skip_title">오류 시 자동 건너뛰기</string>
+    <string name="ktv_settings_auto_skip_summary">재생에 실패하면 자동으로 다음 곡으로 넘어갑니다</string>
+    <string name="ktv_settings_newpipe_fallback_title">NewPipeExtractor 보조 파서</string>
+    <string name="ktv_settings_newpipe_fallback_summary">기본 파싱 실패 시 자동으로 NewPipeExtractor를 사용합니다</string>
+
+    <string name="ktv_language_btn_desc">언어 선택</string>
+    <string name="ktv_language_dialog_title">언어 선택</string>
+    <string name="ktv_language_dialog_subtitle">국기를 눌러 표시 언어를 변경하세요</string>
+    <string name="ktv_language_system">시스템 기본값</string>
+</resources>

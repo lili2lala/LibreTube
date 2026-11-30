@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Large landscape (e.g. 1280x720 mdpi 1280dp, 1280x800 mdpi 1280dp, 1920x1080 hdpi/mdpi) -->
+    <dimen name="ktv_screen_padding">16dp</dimen>
+    <dimen name="ktv_panel_gap">14dp</dimen>
+    <dimen name="ktv_top_bar_height">64dp</dimen>
+    <dimen name="ktv_chip_bar_height">46dp</dimen>
+    <dimen name="ktv_bottom_bar_height">86dp</dimen>
+
+    <dimen name="ktv_card_corner_radius">12dp</dimen>
+    <dimen name="ktv_card_spacing">10dp</dimen>
+    <dimen name="ktv_card_min_width">260dp</dimen>
+    <dimen name="ktv_card_padding">12dp</dimen>
+
+    <dimen name="ktv_touch_target_min">52dp</dimen>
+    <dimen name="ktv_control_button_size">52dp</dimen>
+    <dimen name="ktv_preview_width">132dp</dimen>
+    <dimen name="ktv_preview_height">74dp</dimen>
+
+    <dimen name="ktv_text_brand">20sp</dimen>
+    <dimen name="ktv_text_search">16sp</dimen>
+    <dimen name="ktv_text_chip">14sp</dimen>
+    <dimen name="ktv_text_card_title">15sp</dimen>
+    <dimen name="ktv_text_card_subtitle">13sp</dimen>
+    <dimen name="ktv_text_tab">16sp</dimen>
+    <dimen name="ktv_text_now_playing">16sp</dimen>
+    <dimen name="ktv_text_time">13sp</dimen>
+</resources>

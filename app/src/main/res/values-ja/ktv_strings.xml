@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ktv_ed_live_badge">ライブ</string>
+    <string name="ktv_ed_search_hint">曲名・アーティスト・カラオケを検索…</string>
+    <string name="ktv_search_button">検索</string>
+    <string name="ktv_retry">再試行</string>
+    <string name="ktv_load_more">さらに読み込み中…</string>
+    <string name="ktv_no_more_results">検索結果は以上です</string>
+
+    <string name="ktv_chip_karaoke">カラオケ定番</string>
+    <string name="ktv_chip_chinese">華語 KTV</string>
+    <string name="ktv_chip_cantonese">広東語 KTV</string>
+    <string name="ktv_chip_trending">人気ヒット曲 カラオケ</string>
+    <string name="ktv_chip_english">洋楽 Karaoke</string>
+
+    <string name="ktv_tab_play_queue">再生キュー (%1$d)</string>
+    <string name="ktv_tab_played">再生済み (%1$d)</string>
+    <string name="ktv_queue_empty_pending">予約曲がありません\n動画カードをタップして予約・再生できます</string>
+    <string name="ktv_queue_empty_played">再生履歴はまだありません</string>
+    <string name="ktv_queue_next_button">次の曲へ</string>
+    <string name="ktv_queue_clear_played">履歴を消去</string>
+    <string name="ktv_queue_badge_now">再生中</string>
+    <string name="ktv_action_pin_top">最優先</string>
+    <string name="ktv_action_delete">削除</string>
+    <string name="ktv_action_replay">もう一度再生</string>
+    <string name="ktv_queue_overlay_button">キュー (%1$d)</string>
+    <string name="ktv_queue_overlay_title">再生キュー・履歴</string>
+    <string name="ktv_queue_overlay_hint">ドラッグまたは ↑↓ で曲順を変更できます</string>
+    <string name="ktv_queue_overlay_close">閉じる</string>
+
+    <string name="ktv_ed_toast_queued">キューに追加：%1$s</string>
+    <string name="ktv_ed_toast_playing">再生開始：%1$s</string>
+    <string name="ktv_toast_pinned_top">次に予約：%1$s</string>
+    <string name="ktv_toast_queue_full">キューが上限（最大 %1$d 曲）に達しました</string>
+
+    <string name="ktv_status_ready">カテゴリを選ぶかキーワードで検索してください</string>
+    <string name="ktv_status_searching">YouTube を検索中…</string>
+    <string name="ktv_status_no_results">該当する動画が見つかりませんでした</string>
+    <string name="ktv_status_preparing">バッファ中…</string>
+    <string name="ktv_ed_status_playing">再生中</string>
+    <string name="ktv_status_paused">一時停止</string>
+    <string name="ktv_now_playing_idle">待機中 — 曲を選んで再生してください</string>
+
+    <string name="ktv_display_label_single">単画面</string>
+    <string name="ktv_display_label_hdmi">HDMI</string>
+    <string name="ktv_hdmi_menu_on">HDMI 画面をオン</string>
+    <string name="ktv_hdmi_menu_off">HDMI 画面をオフ</string>
+    <string name="ktv_toast_hdmi_turned_on">HDMI 出力をオンにしました</string>
+    <string name="ktv_toast_hdmi_turned_off">HDMI 出力をオフにしました</string>
+    <string name="ktv_hdmi_standby_hint">タッチ画面から曲を選択してください</string>
+    <string name="ktv_hdmi_mini_badge">HDMI 同期</string>
+    <string name="ktv_btn_minimize_label">縮小</string>
+    <string name="ktv_add_song_badge">予約</string>
+
+    <string name="ktv_settings_title">設定</string>
+    <string name="ktv_settings_btn_desc">設定を開く</string>
+    <string name="ktv_settings_back_desc">戻る</string>
+    <string name="ktv_settings_section_audio">オーディオとバックグラウンド再生</string>
+    <string name="ktv_settings_bg_audio_title">バックグラウンド音声再生を許可</string>
+    <string name="ktv_settings_bg_audio_summary_on">許可：アプリを閉じても音声再生を継続します</string>
+    <string name="ktv_settings_bg_audio_summary_off">禁止：バックグラウンド移行時に自動一時停止します</string>
+    <string name="ktv_settings_section_playback">キューとストリーム再生</string>
+    <string name="ktv_settings_prevent_duplicates_title">重複予約を防止</string>
+    <string name="ktv_settings_prevent_duplicates_summary">再生中・予約済みの同じ曲をスキップします</string>
+    <string name="ktv_settings_auto_skip_title">エラー時に自動スキップ</string>
+    <string name="ktv_settings_auto_skip_summary">再生に失敗したら自動的に次の曲へ進みます</string>
+    <string name="ktv_settings_newpipe_fallback_title">NewPipeExtractor フォールバック</string>
+    <string name="ktv_settings_newpipe_fallback_summary">主解析に失敗した際に自動で NewPipeExtractor を使用します</string>
+
+    <string name="ktv_language_btn_desc">言語を選択</string>
+    <string name="ktv_language_dialog_title">言語を選択</string>
+    <string name="ktv_language_dialog_subtitle">国旗をタップして表示言語を切り替えます</string>
+    <string name="ktv_language_system">システムに従う</string>
+</resources>

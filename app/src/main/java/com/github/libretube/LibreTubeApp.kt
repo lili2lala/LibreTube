@@ -1,58 +1,68 @@
 package com.github.libretube
 
+import android.app.Activity
 import android.app.Application
+import android.os.Bundle
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationManagerCompat
-import androidx.work.ExistingPeriodicWorkPolicy
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NewPipeExtractorInstance
-import com.github.libretube.helpers.NotificationHelper
 import com.github.libretube.helpers.PreferenceHelper
-import com.github.libretube.helpers.ShortcutHelper
+import com.github.libretube.ktv.manager.KtvPlaybackManager
+import com.github.libretube.ktv.ui.KtvLanguageManager
 import com.github.libretube.util.ExceptionHandler
 
 class LibreTubeApp : Application() {
+    private var startedActivityCount = 0
+    private var isActivityChangingConfigurations = false
+
     override fun onCreate() {
         super.onCreate()
         instance = this
 
-        /**
-         * Initialize the needed notification channels for DownloadService and BackgroundMode
-         */
         initializeNotificationChannels()
 
-        /**
-         * Initialize the [PreferenceHelper]
-         */
         PreferenceHelper.initialize(applicationContext)
         PreferenceHelper.migrate()
 
-        /**
-         * Set the api and the auth api url
-         */
         ImageHelper.initializeImageLoader(this)
 
-        /**
-         * Initialize the notification listener in the background
-         */
-        NotificationHelper.enqueueWork(
-            context = this,
-            existingPeriodicWorkPolicy = ExistingPeriodicWorkPolicy.KEEP
-        )
-
-        /**
-         * Handler for uncaught exceptions
-         */
         val defaultExceptionHandler = Thread.getDefaultUncaughtExceptionHandler()
         val exceptionHandler = ExceptionHandler(defaultExceptionHandler)
         Thread.setDefaultUncaughtExceptionHandler(exceptionHandler)
 
-        /**
-         * Dynamically create App Shortcuts
-         */
-        ShortcutHelper.createShortcuts(this)
-
         NewPipeExtractorInstance.init()
+        KtvLanguageManager.applySavedLanguage(this)
+        KtvPlaybackManager.initialize(this)
+        registerAppLifecycleTracker()
+    }
+
+    private fun registerAppLifecycleTracker() {
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
+
+            override fun onActivityStarted(activity: Activity) {
+                if (++startedActivityCount == 1 && !isActivityChangingConfigurations) {
+                    KtvPlaybackManager.onAppReturnedToForeground()
+                }
+            }
+
+            override fun onActivityResumed(activity: Activity) = Unit
+            override fun onActivityPaused(activity: Activity) = Unit
+
+            override fun onActivityStopped(activity: Activity) {
+                isActivityChangingConfigurations = activity.isChangingConfigurations
+                if (--startedActivityCount <= 0) {
+                    startedActivityCount = 0
+                    if (!isActivityChangingConfigurations) {
+                        KtvPlaybackManager.onAppMovedToBackground()
+                    }
+                }
+            }
+
+            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+            override fun onActivityDestroyed(activity: Activity) = Unit
+        })
     }
 
     /**

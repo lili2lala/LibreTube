@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="24dp"
+    android:viewportWidth="36"
+    android:viewportHeight="24">
+    <path android:fillColor="#DE2910" android:pathData="M0,0h36v24H0z" />
+    <!-- Main star -->
+    <path android:fillColor="#FFDE00" android:pathData="M6.5,3.4L7.2,5.6H9.5L7.6,6.9L8.3,9.1L6.5,7.8L4.7,9.1L5.4,6.9L3.5,5.6H5.8Z" />
+    <!-- Four small stars -->
+    <path android:fillColor="#FFDE00" android:pathData="M11.6,2.1L12.0,3.3L13.2,3.3L12.2,4.0L12.6,5.1L11.6,4.4L10.6,5.1L11.0,4.0L10.0,3.3L11.2,3.3Z" />
+    <path android:fillColor="#FFDE00" android:pathData="M13.6,4.7L14.0,5.9L15.2,5.9L14.2,6.6L14.6,7.7L13.6,7.0L12.6,7.7L13.0,6.6L12.0,5.9L13.2,5.9Z" />
+    <path android:fillColor="#FFDE00" android:pathData="M13.6,8.2L14.0,9.4L15.2,9.4L14.2,10.1L14.6,11.2L13.6,10.5L12.6,11.2L13.0,10.1L12.0,9.4L13.2,9.4Z" />
+    <path android:fillColor="#FFDE00" android:pathData="M11.6,10.6L12.0,11.8L13.2,11.8L12.2,12.5L12.6,13.6L11.6,12.9L10.6,13.6L11.0,12.5L10.0,11.8L11.2,11.8Z" />
+</vector>

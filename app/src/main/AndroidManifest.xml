@@ -86,66 +86,59 @@
 
         <activity
             android:name=".ui.activities.AddToQueueActivity"
-            android:enabled="true"
-            android:exported="true"
+            android:enabled="false"
+            android:exported="false"
             android:label="@string/add_to_queue"
-            android:launchMode="singleTop">
-
-            <intent-filter android:label="@string/add_to_queue">
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-
-        </activity>
+            android:launchMode="singleTop" />
 
         <activity
             android:name=".ui.activities.AddToPlaylistActivity"
-            android:enabled="true"
-            android:exported="true"
+            android:enabled="false"
+            android:exported="false"
             android:label="@string/addToPlaylist"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.Material3.DayNight.Dialog">
-
-            <intent-filter android:label="@string/addToPlaylist">
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-
-        </activity>
+            android:theme="@style/Theme.Material3.DayNight.Dialog" />
 
         <activity
             android:name=".ui.activities.DownloadActivity"
-            android:enabled="true"
-            android:exported="true"
+            android:enabled="false"
+            android:exported="false"
             android:label="@string/download"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.Material3.DayNight.Dialog">
-
-            <intent-filter android:label="@string/download">
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-
-        </activity>
+            android:theme="@style/Theme.Material3.DayNight.Dialog" />
 
         <activity
-            android:name=".ui.activities.MainActivity"
+            android:name=".ktv.ui.KtvMainActivity"
             android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
-            android:screenOrientation="locked"
-            android:supportsPictureInPicture="true"
-            android:theme="@style/SplashScreenTheme"
+            android:screenOrientation="unspecified"
+            android:theme="@style/KtvSplashScreenTheme"
             android:windowSoftInputMode="adjustPan">
-            <!-- allow being recognized as a music player -->
             <intent-filter>
                 <action android:name="android.intent.action.MUSIC_PLAYER" />
                 <category android:name="android.intent.category.CATEGORY_APP_MUSIC" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ktv.ui.KtvSettingsActivity"
+            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation|uiMode"
+            android:exported="false"
+            android:label="@string/ktv_settings_title"
+            android:screenOrientation="unspecified"
+            android:theme="@style/KtvEditionTheme" />
+
+        <activity
+            android:name=".ui.activities.MainActivity"
+            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation|uiMode"
+            android:enabled="false"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="unspecified"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/SplashScreenTheme"
+            android:windowSoftInputMode="adjustPan" />
 
         <activity-alias
             android:name=".Default"
@@ -154,9 +147,8 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:supportsPictureInPicture="true"
-            android:targetActivity=".ui.activities.MainActivity"
-            android:theme="@style/SplashScreenTheme"
+            android:targetActivity=".ktv.ui.KtvMainActivity"
+            android:theme="@style/KtvSplashScreenTheme"
             android:windowSoftInputMode="adjustPan">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -326,7 +318,8 @@
 
         <activity
             android:name=".ui.activities.RouterActivity"
-            android:exported="true"
+            android:enabled="false"
+            android:exported="false"
             android:launchMode="singleInstance">
 
             <intent-filter android:label="@string/open">
@@ -436,6 +429,12 @@
             </intent-filter>
 
         </service>
+
+        <service
+            android:name=".ktv.service.KtvPlaybackService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <service
             android:name=".services.OnClearFromRecentService"

@@ -114,4 +114,8 @@
         <item name="android:layout_height">3dp</item>
         <item name="android:background">?attr/colorPrimary</item>
     </style>
+
+    <style name="Widget.Material3.Button.IconButton.Elevated" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Material3.Button.ElevatedButton</item>
+    </style>
 </resources>

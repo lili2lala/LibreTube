@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ktv_ed_live_badge">สด</string>
+    <string name="ktv_ed_search_hint">ค้นหาเพลง นักร้อง หรือคาราโอเกะ…</string>
+    <string name="ktv_search_button">ค้นหา</string>
+    <string name="ktv_retry">ลองใหม่</string>
+    <string name="ktv_load_more">กำลังโหลดเพลงเพิ่มเติม…</string>
+    <string name="ktv_no_more_results">แสดงผลลัพธ์ทั้งหมดแล้ว</string>
+
+    <string name="ktv_chip_karaoke">คาราโอเกะ KTV</string>
+    <string name="ktv_chip_chinese">เพลงจีน KTV</string>
+    <string name="ktv_chip_cantonese">เพลงกวางตุ้ง KTV</string>
+    <string name="ktv_chip_trending">เพลงฮิตคาราโอเกะ</string>
+    <string name="ktv_chip_english">เพลงสากล Karaoke</string>
+
+    <string name="ktv_tab_play_queue">คิวเพลง (%1$d)</string>
+    <string name="ktv_tab_played">เล่นแล้ว (%1$d)</string>
+    <string name="ktv_queue_empty_pending">ยังไม่มีเพลงในคิว\nแตะการ์ดวิดีโอเพื่อเพิ่มคิวหรือเล่นทันที</string>
+    <string name="ktv_queue_empty_played">ยังไม่มีประวัติการเล่น</string>
+    <string name="ktv_queue_next_button">เพลงถัดไป</string>
+    <string name="ktv_queue_clear_played">ล้างประวัติ</string>
+    <string name="ktv_queue_badge_now">กำลังเล่น</string>
+    <string name="ktv_action_pin_top">ขึ้นคิวแรก</string>
+    <string name="ktv_action_delete">ลบ</string>
+    <string name="ktv_action_replay">เล่นซ้ำ</string>
+    <string name="ktv_queue_overlay_button">คิว (%1$d)</string>
+    <string name="ktv_queue_overlay_title">คิวเพลงและประวัติ</string>
+    <string name="ktv_queue_overlay_hint">ลากหรือแตะ ↑↓ เพื่อจัดลำดับคิวเพลง</string>
+    <string name="ktv_queue_overlay_close">ปิด</string>
+
+    <string name="ktv_ed_toast_queued">เพิ่มเข้าคิวแล้ว: %1$s</string>
+    <string name="ktv_ed_toast_playing">กำลังเล่น: %1$s</string>
+    <string name="ktv_toast_pinned_top">เลื่อนขึ้นคิวถัดไปแล้ว: %1$s</string>
+    <string name="ktv_toast_queue_full">คิวเต็มแล้ว (สูงสุด %1$d เพลง)</string>
+
+    <string name="ktv_status_ready">เลือกหมวดหมู่หรือค้นหาเพลงจาก YouTube</string>
+    <string name="ktv_status_searching">กำลังค้นหาบน YouTube…</string>
+    <string name="ktv_status_no_results">ไม่พบวิดีโอที่ตรงกัน</string>
+    <string name="ktv_status_preparing">กำลังบัฟเฟอร์…</string>
+    <string name="ktv_ed_status_playing">กำลังเล่น</string>
+    <string name="ktv_status_paused">หยุดชั่วคราว</string>
+    <string name="ktv_now_playing_idle">พร้อมใช้งาน — เลือกเพลงเพื่อเริ่มเล่น</string>
+
+    <string name="ktv_display_label_single">จอเดียว</string>
+    <string name="ktv_display_label_hdmi">HDMI</string>
+    <string name="ktv_hdmi_menu_on">เปิดหน้าจอ HDMI</string>
+    <string name="ktv_hdmi_menu_off">ปิดหน้าจอ HDMI</string>
+    <string name="ktv_toast_hdmi_turned_on">เปิดเอาต์พุตหน้าจอ HDMI แล้ว</string>
+    <string name="ktv_toast_hdmi_turned_off">ปิดเอาต์พุตหน้าจอ HDMI แล้ว</string>
+    <string name="ktv_hdmi_standby_hint">เลือกเพลงบนหน้าจอสัมผัสเพื่อเริ่มต้น</string>
+    <string name="ktv_hdmi_mini_badge">ซิงค์ HDMI</string>
+    <string name="ktv_btn_minimize_label">ย่อ</string>
+    <string name="ktv_add_song_badge">ร้อง</string>
+
+    <string name="ktv_settings_title">การตั้งค่า</string>
+    <string name="ktv_settings_btn_desc">เปิดการตั้งค่า</string>
+    <string name="ktv_settings_back_desc">กลับ</string>
+    <string name="ktv_settings_section_audio">เสียงและการเล่นเบื้องหลัง</string>
+    <string name="ktv_settings_bg_audio_title">อนุญาตให้เล่นเสียงในพื้นหลัง</string>
+    <string name="ktv_settings_bg_audio_summary_on">อนุญาต: เสียงจะเล่นต่อไปเมื่อสลับไปพื้นหลัง</string>
+    <string name="ktv_settings_bg_audio_summary_off">ไม่อนุญาต: หยุดชั่วคราวอัตโนมัติเมื่อออกจากแอป</string>
+    <string name="ktv_settings_section_playback">คิวและการเล่นสตรีม</string>
+    <string name="ktv_settings_prevent_duplicates_title">ป้องกันเพลงซ้ำ</string>
+    <string name="ktv_settings_prevent_duplicates_summary">ข้ามเพลงที่กำลังเล่นหรืออยู่ในคิวแล้ว</string>
+    <string name="ktv_settings_auto_skip_title">ข้ามเพลงอัตโนมัติเมื่อผิดพลาด</string>
+    <string name="ktv_settings_auto_skip_summary">เล่นเพลงถัดไปอัตโนมัติหากสตรีมล้มเหลว</string>
+    <string name="ktv_settings_newpipe_fallback_title">ใช้ NewPipeExtractor สำรอง</string>
+    <string name="ktv_settings_newpipe_fallback_summary">สลับไปใช้ NewPipeExtractor อัตโนมัติหากตัวแยกหลักล้มเหลว</string>
+
+    <string name="ktv_language_btn_desc">เลือกภาษา</string>
+    <string name="ktv_language_dialog_title">เลือกภาษา</string>
+    <string name="ktv_language_dialog_subtitle">แตะธงชาติเพื่อเปลี่ยนภาษาของแอป</string>
+    <string name="ktv_language_system">ตามระบบ</string>
+</resources>

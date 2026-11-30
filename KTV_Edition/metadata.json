@@ -1,0 +1,6 @@
+{
+  "name": "SkyTube KTV Edition",
+  "description": "Lightweight dual-screen YouTube KTV player for ARMv7 Android set-top boxes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,978 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ktvRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ktv_bg_root"
+    android:keepScreenOn="true">
+
+    <!-- ==================== 1. TOP SEARCH BAR ==================== -->
+    <LinearLayout
+        android:id="@+id/layoutTopBar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/ktv_top_bar_height"
+        android:background="@color/ktv_bg_topbar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/ktv_screen_padding"
+        android:paddingEnd="@dimen/ktv_screen_padding"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvBrand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="14dp"
+            android:text="@string/ktv_brand_short"
+            android:textColor="@color/ktv_accent_primary"
+            android:textSize="@dimen/ktv_text_brand"
+            android:textStyle="bold" />
+
+        <!-- Search Input Box -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="@dimen/ktv_touch_target_min"
+            android:layout_weight="1"
+            android:background="@drawable/bg_ktv_search_box"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="6dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_ktv_search"
+                app:tint="@color/ktv_text_secondary" />
+
+            <EditText
+                android:id="@+id/etSearchQuery"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/search_videos"
+                android:imeOptions="actionSearch|flagNoExtractUi"
+                android:inputType="text"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textColor="@color/ktv_text_primary"
+                android:textColorHint="@color/ktv_text_muted"
+                android:textSize="@dimen/ktv_text_search" />
+
+            <ImageButton
+                android:id="@+id/btnClearSearch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/ktv_clear_search_desc"
+                android:src="@drawable/ic_ktv_clear"
+                android:visibility="gone"
+                app:tint="@color/ktv_text_secondary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnSearch"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/ktv_touch_target_min"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_ktv_primary_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minWidth="88dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="@string/ktv_search_button"
+            android:textColor="@color/ktv_text_primary"
+            android:textSize="@dimen/ktv_text_search"
+            android:textStyle="bold" />
+
+        <!-- Floating Queue Overlay Trigger Pill (open reorderable queue view anytime) -->
+        <LinearLayout
+            android:id="@+id/layoutQueueOverlayTrigger"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/ktv_touch_target_min"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_ktv_hdmi_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_ktv_queue_music"
+                app:tint="@color/ktv_accent_primary" />
+
+            <TextView
+                android:id="@+id/tvQueueOverlayTrigger"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- HDMI / VGA Screen Status Pill (tap to rescan HDMI) -->
+        <LinearLayout
+            android:id="@+id/layoutDisplayBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_ktv_hdmi_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <ImageView
+                android:id="@+id/ivDisplayIcon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_ktv_tv"
+                app:tint="@color/ktv_accent_secondary" />
+
+            <TextView
+                android:id="@+id/tvDisplayStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ktv_hdmi_single_screen"
+                android:textColor="@color/ktv_accent_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Quick KTV Category Chips Row -->
+    <HorizontalScrollView
+        android:id="@+id/scrollQuickChips"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/ktv_chip_bar_height"
+        android:background="@color/ktv_bg_topbar"
+        android:fillViewport="false"
+        android:paddingStart="@dimen/ktv_screen_padding"
+        android:paddingEnd="@dimen/ktv_screen_padding"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutTopBar">
+
+        <LinearLayout
+            android:id="@+id/layoutQuickChips"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chipKaraoke"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_ktv_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/ktv_chip_karaoke"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="@dimen/ktv_text_chip" />
+
+            <TextView
+                android:id="@+id/chipChinese"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_ktv_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/ktv_chip_chinese"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="@dimen/ktv_text_chip" />
+
+            <TextView
+                android:id="@+id/chipCantonese"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_ktv_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/ktv_chip_cantonese"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="@dimen/ktv_text_chip" />
+
+            <TextView
+                android:id="@+id/chipTrending"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_ktv_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/ktv_chip_trending"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="@dimen/ktv_text_chip" />
+
+            <TextView
+                android:id="@+id/chipEnglish"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_ktv_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/ktv_chip_english"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="@dimen/ktv_text_chip" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <View
+        android:id="@+id/dividerTop"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/ktv_divider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scrollQuickChips" />
+
+    <!-- ==================== 2. MIDDLE SPLIT (70% LEFT / 30% RIGHT) ==================== -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineSplit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.70" />
+
+    <!-- Left 70%: Video Cards Search Grid -->
+    <FrameLayout
+        android:id="@+id/layoutSearchPane"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingStart="@dimen/ktv_screen_padding"
+        android:paddingTop="@dimen/ktv_panel_gap"
+        android:paddingEnd="@dimen/ktv_panel_gap"
+        android:paddingBottom="@dimen/ktv_panel_gap"
+        app:layout_constraintBottom_toTopOf="@id/dividerBottom"
+        app:layout_constraintEnd_toStartOf="@id/guidelineSplit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/dividerTop">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSearchResults"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="28dp"
+            android:scrollbars="vertical" />
+
+        <!-- Subtle pagination status banner at bottom of grid -->
+        <TextView
+            android:id="@+id/tvLoadMoreStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_ktv_badge_duration"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="4dp"
+            android:text="@string/ktv_load_more"
+            android:textColor="@color/ktv_accent_secondary"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <!-- Initial / Searching Loading State -->
+        <LinearLayout
+            android:id="@+id/layoutSearchLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:indeterminateTint="@color/ktv_accent_primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/ktv_status_searching"
+                android:textColor="@color/ktv_text_secondary"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Empty / Error State -->
+        <LinearLayout
+            android:id="@+id/layoutSearchEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/tvSearchEmptyMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/ktv_status_ready"
+                android:textColor="@color/ktv_text_secondary"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/btnRetrySearch"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/ktv_touch_target_min"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_ktv_primary_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="108dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="@string/ktv_retry"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Right 30%: Pending / Played Queue Panel (UI shell ready for Phase 4) -->
+    <LinearLayout
+        android:id="@+id/layoutQueuePane"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/ktv_panel_gap"
+        android:layout_marginEnd="@dimen/ktv_screen_padding"
+        android:layout_marginBottom="@dimen/ktv_panel_gap"
+        android:background="@drawable/bg_ktv_panel"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/dividerBottom"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guidelineSplit"
+        app:layout_constraintTop_toBottomOf="@id/dividerTop">
+
+        <!-- 2-Tab Bar: 待播 (N) / 已播 (M) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/ktv_touch_target_min"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/tabPendingContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTabPending"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:textColor="@color/ktv_text_primary"
+                    android:textSize="@dimen/ktv_text_tab"
+                    android:textStyle="bold" />
+
+                <View
+                    android:id="@+id/indicatorTabPending"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:background="@color/ktv_accent_primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tabPlayedContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTabPlayed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:textColor="@color/ktv_text_secondary"
+                    android:textSize="@dimen/ktv_text_tab" />
+
+                <View
+                    android:id="@+id/indicatorTabPlayed"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:background="@color/ktv_accent_primary"
+                    android:visibility="invisible" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ktv_divider" />
+
+        <!-- Independent Scroll Lists Container -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="8dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPendingQueue"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPlayedQueue"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/layoutQueueEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvQueueEmpty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/ktv_queue_empty_pending"
+                    android:textColor="@color/ktv_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Fixed Bottom Action Footer inside Queue Pane -->
+        <LinearLayout
+            android:id="@+id/layoutQueueFooter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/btnQueueNext"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/ktv_touch_target_min"
+                android:alpha="0.45"
+                android:background="@drawable/bg_ktv_primary_button"
+                android:clickable="false"
+                android:enabled="false"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="@string/ktv_queue_next_button"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnClearPlayed"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/ktv_touch_target_min"
+                android:alpha="0.45"
+                android:background="@drawable/bg_ktv_chip"
+                android:clickable="false"
+                android:enabled="false"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="@string/ktv_queue_clear_played"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ==================== 3. BOTTOM FIXED MEDIA CONTROL BAR ==================== -->
+    <View
+        android:id="@+id/dividerBottom"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/ktv_divider"
+        app:layout_constraintBottom_toTopOf="@id/layoutControlBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/layoutControlBar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/ktv_bottom_bar_height"
+        android:background="@color/ktv_bg_control_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/ktv_screen_padding"
+        android:paddingEnd="@dimen/ktv_screen_padding"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Compact Video Preview Surface (Single-Screen VGA mode; tap while playing to enlarge fullscreen) -->
+        <FrameLayout
+            android:id="@+id/layoutMiniPlayer"
+            android:layout_width="@dimen/ktv_preview_width"
+            android:layout_height="@dimen/ktv_preview_height"
+            android:layout_marginEnd="12dp"
+            android:background="@android:color/black">
+
+            <com.google.android.exoplayer2.ui.PlayerView
+                android:id="@+id/playerViewVga"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:resize_mode="fit"
+                app:shutter_background_color="@android:color/black"
+                app:surface_type="surface_view"
+                app:use_controller="false" />
+
+            <!-- Reliable touch interceptor above ExoPlayer PlayerView -->
+            <View
+                android:id="@+id/viewMiniPlayerClickOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:contentDescription="@string/ktv_mini_player_expand_desc"
+                android:focusable="true" />
+        </FrameLayout>
+
+        <!-- Transport Controls: Prev / Play-Pause / Next -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnPrev"
+                android:layout_width="@dimen/ktv_control_button_size"
+                android:layout_height="@dimen/ktv_control_button_size"
+                android:alpha="0.4"
+                android:background="@drawable/bg_ktv_circle_button"
+                android:contentDescription="@string/ktv_btn_prev_desc"
+                android:enabled="false"
+                android:src="@drawable/ic_ktv_prev"
+                app:tint="@color/ktv_text_primary" />
+
+            <ImageButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="@dimen/ktv_control_button_size"
+                android:layout_height="@dimen/ktv_control_button_size"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_ktv_primary_button"
+                android:contentDescription="@string/ktv_btn_play_pause_desc"
+                android:src="@drawable/ic_ktv_play"
+                app:tint="@color/ktv_text_primary" />
+
+            <ImageButton
+                android:id="@+id/btnNext"
+                android:layout_width="@dimen/ktv_control_button_size"
+                android:layout_height="@dimen/ktv_control_button_size"
+                android:alpha="0.4"
+                android:background="@drawable/bg_ktv_circle_button"
+                android:contentDescription="@string/ktv_btn_next_desc"
+                android:enabled="false"
+                android:src="@drawable/ic_ktv_next"
+                app:tint="@color/ktv_text_primary" />
+        </LinearLayout>
+
+        <!-- Current Song Title + SeekBar Progress -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvNowPlayingTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/ktv_now_playing_idle"
+                    android:textColor="@color/ktv_text_primary"
+                    android:textSize="@dimen/ktv_text_now_playing"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPlaybackState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/ktv_accent_playing"
+                    android:textSize="@dimen/ktv_text_time" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvCurrentTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="42dp"
+                    android:text="0:00"
+                    android:textColor="@color/ktv_text_secondary"
+                    android:textSize="@dimen/ktv_text_time" />
+
+                <SeekBar
+                    android:id="@+id/seekBarProgress"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="1000"
+                    android:progressTint="@color/ktv_accent_primary"
+                    android:thumbTint="@color/ktv_accent_primary" />
+
+                <TextView
+                    android:id="@+id/tvTotalTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:minWidth="42dp"
+                    android:text="0:00"
+                    android:textColor="@color/ktv_text_secondary"
+                    android:textSize="@dimen/ktv_text_time" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Volume Control (System STREAM_MUSIC) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivVolume"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@string/ktv_btn_volume_desc"
+                android:src="@drawable/ic_ktv_volume"
+                app:tint="@color/ktv_text_secondary" />
+
+            <SeekBar
+                android:id="@+id/seekBarVolume"
+                android:layout_width="116dp"
+                android:layout_height="wrap_content"
+                android:progressTint="@color/ktv_accent_secondary"
+                android:thumbTint="@color/ktv_accent_secondary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ==================== 4. MAIN TOUCHSCREEN FULLSCREEN VIDEO OVERLAY ==================== -->
+    <FrameLayout
+        android:id="@+id/layoutVgaFullscreen"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/black"
+        android:clickable="true"
+        android:elevation="16dp"
+        android:focusable="true"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.exoplayer2.ui.PlayerView
+            android:id="@+id/playerViewVgaFullscreen"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/black"
+            android:visibility="gone"
+            app:resize_mode="fit"
+            app:shutter_background_color="@android:color/black"
+            app:surface_type="surface_view"
+            app:use_controller="false" />
+
+        <!-- Tap anywhere on fullscreen video to restore back to bottom-left mini window -->
+        <View
+            android:id="@+id/viewVgaFullscreenClickOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:contentDescription="@string/ktv_fullscreen_restore_desc"
+            android:focusable="true" />
+
+        <!-- Subtle Floating Queue Button during Main-Touchscreen Fullscreen Playback -->
+        <LinearLayout
+            android:id="@+id/layoutFullscreenQueueTrigger"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/ktv_touch_target_min"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="20dp"
+            android:background="@drawable/bg_ktv_hdmi_pill"
+            android:clickable="true"
+            android:elevation="20dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_ktv_queue_music"
+                app:tint="@color/ktv_accent_primary" />
+
+            <TextView
+                android:id="@+id/tvFullscreenQueueTrigger"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ktv_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ==================== 5. FLOATING REORDERABLE QUEUE OVERLAY ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutQueueOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#B3000000"
+        android:clickable="true"
+        android:elevation="24dp"
+        android:focusable="true"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/cardQueueOverlay"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_ktv_panel"
+            android:clickable="true"
+            android:elevation="8dp"
+            android:focusable="true"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="620dp"
+            app:layout_constraintWidth_min="440dp"
+            app:layout_constraintWidth_percent="0.62">
+
+            <!-- Overlay Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="10dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_ktv_queue_music"
+                    app:tint="@color/ktv_accent_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvQueueOverlayTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/ktv_text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvQueueOverlayHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/ktv_queue_overlay_hint"
+                        android:textColor="@color/ktv_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnCloseQueueOverlay"
+                    android:layout_width="@dimen/ktv_touch_target_min"
+                    android:layout_height="@dimen/ktv_touch_target_min"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/ktv_queue_overlay_close"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_ktv_clear"
+                    app:tint="@color/ktv_text_primary" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/ktv_divider" />
+
+            <!-- Reorderable Queue RecyclerView -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvQueueOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:padding="12dp"
+                    android:scrollbars="vertical" />
+
+                <TextView
+                    android:id="@+id/tvQueueOverlayEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="24dp"
+                    android:text="@string/ktv_queue_empty_pending"
+                    android:textColor="@color/ktv_text_secondary"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/ktv_divider" />
+
+            <!-- Overlay Footer Actions -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/btnOverlayNext"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/ktv_touch_target_min"
+                    android:layout_weight="1"
+                    android:alpha="0.45"
+                    android:background="@drawable/bg_ktv_primary_button"
+                    android:clickable="false"
+                    android:enabled="false"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:text="@string/ktv_queue_next_button"
+                    android:textColor="@color/ktv_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnOverlayDismiss"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/ktv_touch_target_min"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_ktv_chip"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:minWidth="96dp"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="@string/ktv_queue_overlay_close"
+                    android:textColor="@color/ktv_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

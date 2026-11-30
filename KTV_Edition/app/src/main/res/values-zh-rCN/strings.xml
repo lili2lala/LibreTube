@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SkyTube KTV Edition</string>
+    <string name="ktv_brand_short">SkyTube KTV</string>
+    <string name="LIVE">直播</string>
+    <string name="error">错误</string>
+    <string name="ok">确定</string>
+    <string name="loading">加载中…</string>
+
+    <string name="search_videos">输入歌名、歌手或 KTV 伴奏搜索…</string>
+    <string name="ktv_search_button">搜索</string>
+    <string name="ktv_clear_search_desc">清空搜索词</string>
+    <string name="ktv_retry">重试</string>
+    <string name="ktv_load_more">正在加载更多歌曲…</string>
+    <string name="ktv_no_more_results">已加载全部结果</string>
+
+    <string name="ktv_chip_karaoke">KTV 伴奏</string>
+    <string name="ktv_chip_chinese">华语经典 KTV</string>
+    <string name="ktv_chip_cantonese">粤语金曲 KTV</string>
+    <string name="ktv_chip_trending">热歌榜 KTV</string>
+    <string name="ktv_chip_english">英文金曲 Karaoke</string>
+
+    <string name="ktv_tab_pending">待播 (%1$d)</string>
+    <string name="ktv_tab_played">已播 (%1$d)</string>
+    <string name="ktv_queue_empty_pending">暂无待播歌曲\n点击左侧任意视频卡片即可点歌或立即播放</string>
+    <string name="ktv_queue_empty_played">暂无已播记录\n成功起播的歌曲将按顺序记录在此处</string>
+    <string name="ktv_queue_next_button">切歌 / 下一首</string>
+    <string name="ktv_queue_clear_played">清空已播</string>
+    <string name="ktv_queue_badge_now">播放</string>
+    <string name="ktv_action_pin_top">置顶</string>
+    <string name="ktv_action_delete">删除</string>
+    <string name="ktv_action_replay">重播</string>
+    <string name="ktv_action_drag_reorder">拖动排序</string>
+    <string name="ktv_action_move_up">上移</string>
+    <string name="ktv_action_move_down">下移</string>
+    <string name="ktv_queue_overlay_button">队列 (%1$d)</string>
+    <string name="ktv_queue_overlay_title">播放队列管理 (%1$d)</string>
+    <string name="ktv_queue_overlay_hint">拖动左侧 ≡ 手柄或点击 ↑↓ 调整待播顺序（当前播放已锁定）</string>
+    <string name="ktv_queue_overlay_close">关闭</string>
+
+    <string name="ktv_toast_added_to_queue">已加入待播：%1$s</string>
+    <string name="ktv_toast_playing_now">即将播放：%1$s</string>
+    <string name="ktv_toast_pinned_top">已置顶下一首：%1$s</string>
+    <string name="ktv_toast_replayed">已加入重播：%1$s</string>
+    <string name="ktv_toast_played_cleared">已清空已播列表</string>
+    <string name="ktv_toast_skipping_error">当前歌曲播放失败，自动切换下一首…</string>
+
+    <string name="ktv_status_ready">点击快捷分类或输入关键词搜索 YouTube 歌曲</string>
+    <string name="ktv_status_searching">正在搜索 YouTube 歌曲…</string>
+    <string name="ktv_status_no_results">未找到匹配歌曲，请尝试其他关键词</string>
+    <string name="ktv_status_resolving">解析中…</string>
+    <string name="ktv_status_preparing">缓冲中…</string>
+    <string name="ktv_status_playing">播放中</string>
+    <string name="ktv_status_paused">已暂停</string>
+    <string name="ktv_status_ended">已结束</string>
+    <string name="ktv_status_error">失败：%1$s</string>
+    <string name="ktv_now_playing_idle">空闲中 — 请点击左侧歌曲开始点歌</string>
+
+    <string name="ktv_hdmi_single_screen">VGA 单屏模式</string>
+    <string name="ktv_hdmi_dual_screen">HDMI 双屏 %1$s</string>
+    <string name="ktv_hdmi_dual_screen_generic">HDMI 双屏输出中</string>
+    <string name="ktv_hdmi_standby_hint">请在点歌屏选择歌曲开始播放</string>
+    <string name="ktv_toast_hdmi_connected">已切换至 HDMI 全屏输出（%1$s）</string>
+    <string name="ktv_toast_hdmi_disconnected">HDMI 已断开，已自动切换至 VGA 单屏播放</string>
+    <string name="ktv_toast_display_rescan_single">当前为 VGA 单屏模式（未检测到第二路 HDMI 显示屏）</string>
+    <string name="ktv_btn_prev_desc">上一首</string>
+    <string name="ktv_btn_play_pause_desc">播放或暂停</string>
+    <string name="ktv_btn_next_desc">下一首</string>
+    <string name="ktv_btn_volume_desc">调节音量</string>
+    <string name="ktv_mini_player_expand_desc">点击放大视频至全屏</string>
+    <string name="ktv_fullscreen_restore_desc">点击恢复视频至左下角小窗口</string>
+    <string name="ktv_thumbnail_desc">视频缩略图</string>
+    <string name="ktv_add_song_badge">点歌</string>
+
+    <string name="ktv_error_no_network">网络不可用，请检查网络连接</string>
+    <string name="recaptcha_challenge_requested">YouTube 触发了人机验证，请稍后重试。</string>
+    <string name="video_stream_not_found_with_request_resolution">未找到符合 %1$s-%2$s 分辨率要求的视频流</string>
+</resources>

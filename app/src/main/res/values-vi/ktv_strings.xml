@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ktv_ed_live_badge">TRỰC TIẾP</string>
+    <string name="ktv_ed_search_hint">Tìm bài hát, ca sĩ hoặc karaoke…</string>
+    <string name="ktv_search_button">Tìm</string>
+    <string name="ktv_retry">Thử lại</string>
+    <string name="ktv_load_more">Đang tải thêm bài hát…</string>
+    <string name="ktv_no_more_results">Đã hết kết quả tìm kiếm</string>
+
+    <string name="ktv_chip_karaoke">Karaoke KTV</string>
+    <string name="ktv_chip_chinese">Nhạc Hoa KTV</string>
+    <string name="ktv_chip_cantonese">Nhạc Quảng KTV</string>
+    <string name="ktv_chip_trending">Bài Hát Hot Karaoke</string>
+    <string name="ktv_chip_english">Nhạc Âu Mỹ Karaoke</string>
+
+    <string name="ktv_tab_play_queue">Hàng đợi (%1$d)</string>
+    <string name="ktv_tab_played">Đã phát (%1$d)</string>
+    <string name="ktv_queue_empty_pending">Chưa có bài hát nào trong hàng đợi.\nChạm vào thẻ video để thêm hoặc phát ngay.</string>
+    <string name="ktv_queue_empty_played">Chưa có lịch sử phát.</string>
+    <string name="ktv_queue_next_button">Bài tiếp theo</string>
+    <string name="ktv_queue_clear_played">Xóa lịch sử</string>
+    <string name="ktv_queue_badge_now">PHÁT</string>
+    <string name="ktv_action_pin_top">Ưu tiên</string>
+    <string name="ktv_action_delete">Xóa</string>
+    <string name="ktv_action_replay">Phát lại</string>
+    <string name="ktv_queue_overlay_button">Hàng đợi (%1$d)</string>
+    <string name="ktv_queue_overlay_title">Hàng đợi &amp; Đã phát</string>
+    <string name="ktv_queue_overlay_hint">Kéo tay cầm hoặc chạm ↑↓ để sắp xếp thứ tự</string>
+    <string name="ktv_queue_overlay_close">Đóng</string>
+
+    <string name="ktv_ed_toast_queued">Đã thêm vào hàng đợi: %1$s</string>
+    <string name="ktv_ed_toast_playing">Đang phát: %1$s</string>
+    <string name="ktv_toast_pinned_top">Đã ưu tiên phát tiếp: %1$s</string>
+    <string name="ktv_toast_queue_full">Hàng đợi đã đầy (tối đa %1$d bài)</string>
+
+    <string name="ktv_status_ready">Chọn danh mục hoặc tìm bài hát trên YouTube</string>
+    <string name="ktv_status_searching">Đang tìm kiếm YouTube…</string>
+    <string name="ktv_status_no_results">Không tìm thấy video phù hợp</string>
+    <string name="ktv_status_preparing">Đang tải…</string>
+    <string name="ktv_ed_status_playing">Đang phát</string>
+    <string name="ktv_status_paused">Tạm dừng</string>
+    <string name="ktv_now_playing_idle">Đang chờ — Chọn bài hát để phát</string>
+
+    <string name="ktv_display_label_single">Đơn màn</string>
+    <string name="ktv_display_label_hdmi">HDMI</string>
+    <string name="ktv_hdmi_menu_on">Bật màn hình HDMI</string>
+    <string name="ktv_hdmi_menu_off">Tắt màn hình HDMI</string>
+    <string name="ktv_toast_hdmi_turned_on">Đã bật xuất màn hình HDMI</string>
+    <string name="ktv_toast_hdmi_turned_off">Đã tắt xuất màn hình HDMI</string>
+    <string name="ktv_hdmi_standby_hint">Chọn bài hát trên màn hình cảm ứng để bắt đầu</string>
+    <string name="ktv_hdmi_mini_badge">Đồng bộ HDMI</string>
+    <string name="ktv_btn_minimize_label">Thu nhỏ</string>
+    <string name="ktv_add_song_badge">Hát</string>
+
+    <string name="ktv_settings_title">Cài đặt</string>
+    <string name="ktv_settings_btn_desc">Mở cài đặt</string>
+    <string name="ktv_settings_back_desc">Quay lại</string>
+    <string name="ktv_settings_section_audio">Âm thanh &amp; Phát nền</string>
+    <string name="ktv_settings_bg_audio_title">Cho phép phát âm thanh trong nền</string>
+    <string name="ktv_settings_bg_audio_summary_on">Cho phép: Âm thanh tiếp tục phát khi ẩn ứng dụng</string>
+    <string name="ktv_settings_bg_audio_summary_off">Không cho phép: Tự động tạm dừng khi thoát ra nền</string>
+    <string name="ktv_settings_section_playback">Hàng đợi &amp; Phát video</string>
+    <string name="ktv_settings_prevent_duplicates_title">Tránh chọn trùng bài</string>
+    <string name="ktv_settings_prevent_duplicates_summary">Bỏ qua bài đang phát hoặc đã có trong hàng đợi</string>
+    <string name="ktv_settings_auto_skip_title">Tự động chuyển bài khi lỗi</string>
+    <string name="ktv_settings_auto_skip_summary">Tự chuyển sang bài tiếp theo nếu phát thất bại</string>
+    <string name="ktv_settings_newpipe_fallback_title">Dự phòng NewPipeExtractor</string>
+    <string name="ktv_settings_newpipe_fallback_summary">Tự dùng NewPipeExtractor khi nguồn phát chính gặp lỗi</string>
+
+    <string name="ktv_language_btn_desc">Chọn ngôn ngữ</string>
+    <string name="ktv_language_dialog_title">Chọn ngôn ngữ</string>
+    <string name="ktv_language_dialog_subtitle">Chạm vào cờ quốc gia để đổi ngôn ngữ hiển thị</string>
+    <string name="ktv_language_system">Theo hệ thống</string>
+</resources>

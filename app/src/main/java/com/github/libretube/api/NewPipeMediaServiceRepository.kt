@@ -359,8 +359,8 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
             // currently, isShortFormContent always seems to return false
             isShort = resp.isShortFormContent || (resp.videoStreams + resp.videoOnlyStreams)
                 .firstOrNull()?.let { it.height > it.width } ?: false,
-            serverAbrStreamingUrl = resp.serverAbrStreamingUrl,
-            videoPlaybackUstreamerConfig = resp.ustreamerConfig,
+            serverAbrStreamingUrl = null,
+            videoPlaybackUstreamerConfig = null,
         )
     }
 
@@ -437,22 +437,22 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
     override suspend fun getChannelTab(data: String, nextPage: String?): ChannelTabResponse {
         val linkListHandler = data.toListLinkHandler()
 
-        val (items, newNextPage, sort) = if (nextPage == null) {
+        val (items, newNextPage) = if (nextPage == null) {
             val resp = ChannelTabInfo.getInfo(NewPipeExtractorInstance.extractor, linkListHandler)
-            Triple(resp.relatedItems, resp.nextPage, resp.sortOptionPages)
+            Pair(resp.relatedItems, resp.nextPage)
         } else {
             val resp = ChannelTabInfo.getMoreItems(
                 NewPipeExtractorInstance.extractor,
                 linkListHandler,
                 nextPage.toPage()
             )
-            Triple(resp.items, resp.nextPage, null)
+            Pair(resp.items, resp.nextPage)
         }
 
         return ChannelTabResponse(
             content = items.mapNotNull { it.toContentItem() },
             nextpage = newNextPage?.toNextPageString(),
-            sortingOptions = sort?.mapValues { it.value.toNextPageString() }
+            sortingOptions = null
         )
     }
 

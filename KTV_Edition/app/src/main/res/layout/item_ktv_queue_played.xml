@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/playedItemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_ktv_queue_item"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <!-- Chronological Index -->
+    <TextView
+        android:id="@+id/tvPlayedIndex"
+        android:layout_width="28dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/ktv_text_muted"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Mini 16:9 Thumbnail -->
+    <ImageView
+        android:id="@+id/ivPlayedThumbnail"
+        android:layout_width="76dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="4dp"
+        android:background="@color/ktv_thumbnail_placeholder"
+        android:contentDescription="@string/ktv_thumbnail_desc"
+        android:scaleType="centerCrop" />
+
+    <!-- Title & Duration -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvPlayedTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/ktv_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPlayedMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/ktv_text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Replay Button -->
+    <LinearLayout
+        android:id="@+id/btnReplay"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:minWidth="48dp"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:contentDescription="@string/ktv_action_replay"
+            android:src="@drawable/ic_ktv_replay"
+            app:tint="@color/ktv_accent_primary" />
+    </LinearLayout>
+
+</LinearLayout>

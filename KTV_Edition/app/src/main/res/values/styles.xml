@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/ktv_accent_primary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/ktv_accent_primary</item>
+        <item name="colorSecondary">@color/ktv_accent_secondary</item>
+        <item name="android:windowBackground">@color/ktv_bg_root</item>
+        <item name="android:textColorPrimary">@color/ktv_text_primary</item>
+        <item name="android:textColorSecondary">@color/ktv_text_secondary</item>
+    </style>
+
+    <style name="KtvNoActionBarTheme" parent="AppTheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

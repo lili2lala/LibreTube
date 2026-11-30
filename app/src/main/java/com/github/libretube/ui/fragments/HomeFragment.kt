@@ -1,6 +1,7 @@
 package com.github.libretube.ui.fragments
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isGone
@@ -8,6 +9,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
@@ -20,6 +22,7 @@ import com.github.libretube.databinding.FragmentHomeBinding
 import com.github.libretube.db.obj.PlaylistBookmark
 import com.github.libretube.enums.PlaylistType
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.ktv.model.KtvLayoutMetrics
 import com.github.libretube.ui.activities.SettingsActivity
 import com.github.libretube.ui.adapters.CarouselPlaylist
 import com.github.libretube.ui.adapters.CarouselPlaylistAdapter
@@ -62,6 +65,14 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         playlistsSnapHelper.attachToRecyclerView(binding.playlistsRV)
 
         binding.trendingRV.adapter = trendingAdapter
+        updateTrendingGridColumns(view.width)
+        view.addOnLayoutChangeListener { v, left, _, right, _, oldLeft, _, oldRight, _ ->
+            val newWidth = right - left
+            val oldWidth = oldRight - oldLeft
+            if (newWidth > 0 && newWidth != oldWidth) {
+                updateTrendingGridColumns(newWidth)
+            }
+        }
         binding.featuredRV.adapter = feedAdapter
         binding.bookmarksRV.adapter = bookmarkAdapter
         binding.playlistsRV.adapter = playlistAdapter
@@ -169,6 +180,30 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         if (homeViewModel.loadedSuccessfully.value == false || isTrendingRegionChanged) {
             fetchHomeFeed()
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        updateTrendingGridColumns(view?.width ?: 0, newConfig.orientation)
+    }
+
+    private fun updateTrendingGridColumns(
+        availableWidthPx: Int,
+        orientation: Int = resources.configuration.orientation
+    ) {
+        val trendingRv = _binding?.trendingRV ?: return
+        val density = resources.displayMetrics.density.coerceAtLeast(0.75f)
+        val widthDp = if (availableWidthPx > 0) {
+            availableWidthPx / density
+        } else {
+            resources.configuration.screenWidthDp.toFloat()
+        }
+        val isLandscape = orientation == Configuration.ORIENTATION_LANDSCAPE
+        val spanCount = KtvLayoutMetrics.calculateHomeTrendingColumnsForWidthDp(widthDp, isLandscape)
+        val existingManager = trendingRv.layoutManager as? GridLayoutManager
+        if (existingManager == null || existingManager.spanCount != spanCount) {
+            trendingRv.layoutManager = GridLayoutManager(requireContext(), spanCount)
         }
     }
 

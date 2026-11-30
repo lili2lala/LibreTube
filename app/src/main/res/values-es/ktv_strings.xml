@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ktv_ed_live_badge">EN VIVO</string>
+    <string name="ktv_ed_search_hint">Buscar canciones, artistas o karaoke…</string>
+    <string name="ktv_search_button">Buscar</string>
+    <string name="ktv_retry">Reintentar</string>
+    <string name="ktv_load_more">Cargando más canciones…</string>
+    <string name="ktv_no_more_results">Fin de los resultados</string>
+
+    <string name="ktv_chip_karaoke">Karaoke KTV</string>
+    <string name="ktv_chip_chinese">Mandopop KTV</string>
+    <string name="ktv_chip_cantonese">Cantopop KTV</string>
+    <string name="ktv_chip_trending">Éxitos Karaoke</string>
+    <string name="ktv_chip_english">Karaoke en inglés</string>
+
+    <string name="ktv_tab_play_queue">Cola (%1$d)</string>
+    <string name="ktv_tab_played">Reproducidas (%1$d)</string>
+    <string name="ktv_queue_empty_pending">No hay canciones en la cola.\nToca cualquier tarjeta para añadir o reproducir.</string>
+    <string name="ktv_queue_empty_played">Aún no hay historial de reproducción.</string>
+    <string name="ktv_queue_next_button">Siguiente</string>
+    <string name="ktv_queue_clear_played">Borrar historial</string>
+    <string name="ktv_queue_badge_now">AHORA</string>
+    <string name="ktv_action_pin_top">Fijar arriba</string>
+    <string name="ktv_action_delete">Eliminar</string>
+    <string name="ktv_action_replay">Repetir</string>
+    <string name="ktv_queue_overlay_button">Cola (%1$d)</string>
+    <string name="ktv_queue_overlay_title">Cola e Historial</string>
+    <string name="ktv_queue_overlay_hint">Arrastra o toca ↑↓ para reordenar la cola</string>
+    <string name="ktv_queue_overlay_close">Cerrar</string>
+
+    <string name="ktv_ed_toast_queued">Añadido a la cola: %1$s</string>
+    <string name="ktv_ed_toast_playing">Reproduciendo: %1$s</string>
+    <string name="ktv_toast_pinned_top">Fijado como siguiente: %1$s</string>
+    <string name="ktv_toast_queue_full">Cola llena (máx. %1$d canciones)</string>
+
+    <string name="ktv_status_ready">Elige una categoría o busca canciones en YouTube</string>
+    <string name="ktv_status_searching">Buscando en YouTube…</string>
+    <string name="ktv_status_no_results">No se encontraron videos</string>
+    <string name="ktv_status_preparing">Cargando…</string>
+    <string name="ktv_ed_status_playing">Reproduciendo</string>
+    <string name="ktv_status_paused">En pausa</string>
+    <string name="ktv_now_playing_idle">En espera — Selecciona una canción</string>
+
+    <string name="ktv_display_label_single">Única</string>
+    <string name="ktv_display_label_hdmi">HDMI</string>
+    <string name="ktv_hdmi_menu_on">Activar pantalla HDMI</string>
+    <string name="ktv_hdmi_menu_off">Desactivar pantalla HDMI</string>
+    <string name="ktv_toast_hdmi_turned_on">Pantalla HDMI activada</string>
+    <string name="ktv_toast_hdmi_turned_off">Pantalla HDMI desactivada</string>
+    <string name="ktv_hdmi_standby_hint">Selecciona una canción en la pantalla táctil</string>
+    <string name="ktv_hdmi_mini_badge">HDMI SINC</string>
+    <string name="ktv_btn_minimize_label">Mini</string>
+    <string name="ktv_add_song_badge">Cantar</string>
+
+    <string name="ktv_settings_title">Ajustes</string>
+    <string name="ktv_settings_btn_desc">Abrir ajustes</string>
+    <string name="ktv_settings_back_desc">Volver</string>
+    <string name="ktv_settings_section_audio">Audio y segundo plano</string>
+    <string name="ktv_settings_bg_audio_title">Permitir audio en segundo plano</string>
+    <string name="ktv_settings_bg_audio_summary_on">Permitido: El audio sigue sonando en segundo plano</string>
+    <string name="ktv_settings_bg_audio_summary_off">Bloqueado: Se pausa automáticamente al salir de la app</string>
+    <string name="ktv_settings_section_playback">Cola y reproducción</string>
+    <string name="ktv_settings_prevent_duplicates_title">Evitar canciones duplicadas</string>
+    <string name="ktv_settings_prevent_duplicates_summary">Omitir canciones ya en reproducción o en cola</string>
+    <string name="ktv_settings_auto_skip_title">Saltar automáticamente en error</string>
+    <string name="ktv_settings_auto_skip_summary">Pasar a la siguiente canción si falla el video</string>
+    <string name="ktv_settings_newpipe_fallback_title">Respaldo NewPipeExtractor</string>
+    <string name="ktv_settings_newpipe_fallback_summary">Usar NewPipeExtractor si falla la resolución principal</string>
+
+    <string name="ktv_language_btn_desc">Seleccionar idioma</string>
+    <string name="ktv_language_dialog_title">Seleccionar idioma</string>
+    <string name="ktv_language_dialog_subtitle">Toca una bandera para cambiar el idioma</string>
+    <string name="ktv_language_system">Sistema</string>
+</resources>
